@@ -135,8 +135,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid
 .carte li small{display:block;color:var(--pale);font-weight:600}
 li.faute{color:var(--framboise)} li.lent{color:var(--citron)}
 .legende{color:var(--pale);font-weight:600;font-size:.95rem;line-height:1.4}
-.onglets{display:flex;gap:8px}
-.onglets button{flex:1;font-weight:800;font-size:1rem;border:2.5px solid var(--encre-clair);background:transparent;border-radius:14px;padding:8px 2px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px}
+.onglets button{flex:1 1 28%;font-weight:800;font-size:1rem;border:2.5px solid var(--encre-clair);background:transparent;border-radius:14px;padding:8px 2px}
 .onglets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--encre)}
 .jauge{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-weight:700}
 .jauge .fond{height:14px;background:var(--encre-clair);border-radius:99px;overflow:hidden}
@@ -323,6 +323,30 @@ svg.perso{width:auto;height:96px}
   .secoue{animation:secoue .35s}
   @keyframes secoue{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 }
+/* français */
+#s-francais{position:relative}
+.fr-consigne{text-align:center;font-size:1.2rem;color:var(--craie);min-height:1.45em}
+.fr-phrase{position:relative;background:var(--craie);color:var(--encre);border-radius:var(--rayon);padding:14px 12px 38px;line-height:2.4;text-align:left}
+.fr-m{display:inline-block;vertical-align:middle;font-family:var(--police);font-size:clamp(1.3rem,5.4vw,1.75rem);font-weight:700;line-height:1.3;color:var(--encre);
+  background:#ECEAFB;border:3px solid #D9D5F5;border-radius:12px;padding:3px 9px;margin:5px 0}
+.fr-run{white-space:nowrap}
+.fr-run .fr-m:not(:last-child){margin-right:2px;border-top-right-radius:4px;border-bottom-right-radius:4px}
+.fr-run .fr-m + .fr-m{border-top-left-radius:4px;border-bottom-left-radius:4px}
+.fr-m.sel{background:var(--citron);border-color:#E3A300}
+.fr-m.v{color:#C8174A;background:#FFE3EA;border-color:#F7A8BC;text-decoration:underline;text-decoration-color:#E5484D;text-decoration-thickness:3px;text-underline-offset:5px}
+.fr-m.s{background:#DCE9FF;border-color:#9EC2FF;box-shadow:inset 0 -6px 0 #3E7BFA}
+.fr-m.v.s{background:#ECE3FF}
+.fr-m.ko{background:#FFC2D1;border-color:var(--framboise)}
+.fr-fleche{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#fr-valider:disabled{opacity:.45}
+.fr-astuce h2{font-size:1.1rem}
+.fr-alt{font-weight:700;font-size:1.15rem;line-height:1.5}
+.fr-alt b{color:var(--citron)}
+.fr-alt mark{background:#FFE08A;color:var(--encre);border-radius:6px;padding:0 4px}
+.fr-txt{color:var(--craie)}
+.fr-txt .fv{color:#FF7A9C;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.fr-txt .fs{border-bottom:3px solid var(--bleu)}
+#s-francais .mt-st{min-height:1.5em}
 </style>
 </head>
 <body>
@@ -342,7 +366,7 @@ svg.perso{width:auto;height:96px}
 <!-- ===== Bienvenue ===== -->
 <section class="ecran" id="s-bienvenue" hidden>
   <h1>Bienvenue dans l'école à la maison 👋</h1>
-  <p class="consigne">Des exercices courts pour réviser à la maison : tables, calcul, fractions, lecture et anglais, avec un suivi pour les parents. Les données restent sur cet appareil : rien n'est envoyé nulle part.</p>
+  <p class="consigne">Des exercices courts pour réviser à la maison : tables, calcul, fractions, lecture, français et anglais, avec un suivi pour les parents. Les données restent sur cet appareil : rien n'est envoyé nulle part.</p>
   <div class="carte">
     <h2>1. Vos enfants</h2>
     <ul id="bv-liste"></ul>
@@ -429,6 +453,28 @@ svg.perso{width:auto;height:96px}
   <p class="monte" id="an-monte" hidden></p>
   <button class="bouton" id="an-suivant" hidden>Suivant</button>
   <span class="mt-main" id="an-main" aria-hidden="true">👆</span>
+</section>
+
+<!-- ===== Français ===== -->
+<section class="ecran" id="s-fr-menu" hidden>
+  <div class="barre-haut"><button class="bouton second petit" data-retour>Retour</button><span class="titre">Français ✏️</span></div>
+  <p class="alerte" id="fr-voix" hidden></p>
+  <div class="exos" id="fr-jeux"></div>
+</section>
+<section class="ecran" id="s-francais" hidden>
+  <div class="barre-haut"><span class="titre" id="fr-titre"></span>
+    <button class="bouton second petit" id="fr-ecouter" aria-label="Écouter la phrase">🔊</button>
+    <button class="bouton second petit" id="fr-montre" aria-label="Montre-moi">👀</button>
+    <button class="bouton second petit" id="fr-stop">Arrêter</button></div>
+  <div class="progres"><i id="fr-prog"></i></div>
+  <p class="consigne fr-consigne" id="fr-consigne"></p>
+  <div class="fr-phrase" id="fr-phrase"></div>
+  <button class="bouton" id="fr-valider" hidden disabled>✓ Valider</button>
+  <p class="mt-st" id="fr-st" aria-live="polite"></p>
+  <div class="carte fr-astuce" id="fr-astuce" hidden></div>
+  <button class="lien" id="fr-passer" hidden>Passer la démo</button>
+  <button class="bouton" id="fr-suivant" hidden>Suivant</button>
+  <span class="mt-main" id="fr-main" aria-hidden="true">👆</span>
 </section>
 
 <!-- ===== Choix de l'animal ===== -->
@@ -538,6 +584,8 @@ svg.perso{width:auto;height:96px}
       <span><b>Lecture à voix haute</b><small>Chronométrée ou guidée, avec un adulte</small></span></button>
     <button class="module" data-module="flash" style="--c:#FF9F43"><span class="ico">⚡</span>
       <span><b>Lecture flash</b><small id="a-sub-flash"></small></span></button>
+    <button class="module" data-module="francais" style="--c:#7FD3F7"><span class="ico">✏️</span>
+      <span><b>Français</b><small id="a-sub-francais"></small></span></button>
     <button class="module" data-module="maternelle" style="--c:#FFC94A"><span class="ico">🎈</span>
       <span><b>Maternelle</b><small>Les nombres, les sons, les mots</small></span></button>
     <button class="module" data-module="anglais" style="--c:#B38CFF"><span class="ico">🇬🇧</span>
@@ -711,7 +759,7 @@ svg.perso{width:auto;height:96px}
 <section class="ecran" id="s-progres" hidden>
   <div class="barre-haut"><button class="bouton second petit" data-retour>Retour</button><span class="titre" id="p-titre">Mes progrès</span></div>
   <div class="onglets" id="p-onglets">
-    <button data-o="tables">Tables</button><button data-o="arbre">Arbre</button><button data-o="fractions">Fractions</button><button data-o="maternelle">Maternelle</button><button data-o="lecture">Lecture</button><button data-o="anglais">Anglais</button>
+    <button data-o="tables">Tables</button><button data-o="arbre">Arbre</button><button data-o="fractions">Fractions</button><button data-o="maternelle">Maternelle</button><button data-o="lecture">Lecture</button><button data-o="francais">Français</button><button data-o="anglais">Anglais</button>
   </div>
   <div class="pile" id="p-contenu"></div>
 </section>
@@ -736,6 +784,7 @@ svg.perso{width:auto;height:96px}
     <div><span class="etiq">Fractions : justes du premier coup</span><div class="segments" data-seuil="fractions"><button data-v="50">50 %</button><button data-v="60">60 %</button><button data-v="70">70 %</button><button data-v="80">80 %</button></div></div>
     <div><span class="etiq">Lecture flash : mots lus</span><div class="segments" data-seuil="flash"><button data-v="50">50 %</button><button data-v="60">60 %</button><button data-v="70">70 %</button><button data-v="80">80 %</button></div></div>
     <div><span class="etiq">Anglais : bonnes réponses</span><div class="segments" data-seuil="anglais"><button data-v="50">50 %</button><button data-v="60">60 %</button><button data-v="70">70 %</button><button data-v="80">80 %</button></div></div>
+    <div id="pa-seuil-fr-zone"><span class="etiq">Français : phrases réussies du premier coup, sur 8</span><div class="segments" data-seuil="francais"><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button></div></div>
     <div><span class="etiq">Lecture chronométrée : part de sa moyenne récente</span><div class="segments" data-seuil="lecture"><button data-v="75">75 %</button><button data-v="80">80 %</button><button data-v="85">85 %</button><button data-v="90">90 %</button><button data-v="100">100 %</button></div></div>
     <p class="legende">La moyenne récente est celle de ses 5 dernières lectures chronométrées. Tant qu'il y en a moins de 2, la lecture est validée d'office. La lecture guidée est validée sauf si tu indiques que le guide allait trop vite.</p>
   </div>
@@ -746,6 +795,7 @@ svg.perso{width:auto;height:96px}
     <div><span class="etiq">Fractions</span><div class="segments" id="pa-niv-fractions"></div></div>
     <div><span class="etiq">Lecture flash</span><div class="segments" id="pa-niv-flash"></div></div>
     <div><span class="etiq">Anglais</span><div class="segments" id="pa-niv-anglais"></div></div>
+    <div id="pa-niv-fr-zone"><span class="etiq">Français : sujet et verbe</span><div class="segments" id="pa-niv-francais"></div></div>
     <div id="pa-niv-mat-zone"><span class="etiq">Maternelle : les nombres, les sons, les mots</span>
       <div class="segments" id="pa-niv-mat-nombres" data-porte="nombres"></div>
       <div class="segments" id="pa-niv-mat-sons" data-porte="sons" style="margin-top:6px"></div>
@@ -761,6 +811,7 @@ svg.perso{width:auto;height:96px}
       <button class="bouton second petit" data-eff="arbre">Arbre à calculs</button>
       <button class="bouton second petit" data-eff="fractions">Fractions</button>
       <button class="bouton second petit" data-eff="anglais">Anglais</button>
+      <button class="bouton second petit" data-eff="francais">Français (sujet et verbe)</button>
       <button class="bouton second petit" data-eff="maternelle">Maternelle</button>
     </div>
     <p class="retour ok" id="pa-eff-msg" aria-live="polite"></p>
@@ -806,14 +857,14 @@ function base(){ return { email:'', profils:[], donnees:{} }; }
 var CLASSES = ['GS','CP','CE1','CE2','CM1','CM2'];
 var MODULES_CLASSE = {
   GS:['maternelle','anglais'], CP:['maternelle','flash','anglais'],
-  CE1:['tables','arbre','fractions','lecture','flash','anglais'],
-  CE2:['tables','arbre','fractions','lecture','flash','anglais'], CM1:['tables','arbre','fractions','lecture','flash','anglais'], CM2:['tables','arbre','fractions','lecture','flash','anglais']
+  CE1:['tables','arbre','fractions','lecture','flash','francais','anglais'],
+  CE2:['tables','arbre','fractions','lecture','flash','francais','anglais'], CM1:['tables','arbre','fractions','lecture','flash','francais','anglais'], CM2:['tables','arbre','fractions','lecture','flash','francais','anglais']
 };
 function modulesClasse(c){ return MODULES_CLASSE[c] || MODULES_CLASSE.CE2; }
-var NIV_DEF = { arbre:{ CE1:1, CE2:1, CM1:3, CM2:4 }, fractions:{ CE1:1, CE2:1, CM1:2, CM2:3 }, flash:{ CP:1, CE1:1, CE2:1, CM1:2, CM2:3 }, anglais:{ GS:1, CP:1, CE1:2, CE2:3, CM1:4, CM2:4 }, maternelle:{ GS:1, CP:3 } };
+var NIV_DEF = { arbre:{ CE1:1, CE2:1, CM1:3, CM2:4 }, fractions:{ CE1:1, CE2:1, CM1:2, CM2:3 }, flash:{ CP:1, CE1:1, CE2:1, CM1:2, CM2:3 }, anglais:{ GS:1, CP:1, CE1:2, CE2:3, CM1:4, CM2:4 }, maternelle:{ GS:1, CP:3 }, francais:{ CE1:1, CE2:2, CM1:3, CM2:4 } };
 function nivDef(m, c){ return NIV_DEF[m][c] || 1; }
 var ANIMAUX = ['🦛','🐶','🐱','🐰','🐼','🦊','🐨','🐯','🦁','🐵','🐘','🪿','🐬','🐢','🦄','🐸','🦉'];
-var APP_VERSION = '3.3.2';
+var APP_VERSION = '3.4.0';
 var AVATARS_DESSINES = {
   '🦛': '<svg class="ava-svg" viewBox="-66 -66 132 132" aria-hidden="true"><circle cx="-38" cy="-43" r="13" fill="#9C8FC9"/><circle cx="-38" cy="-43" r="6" fill="#F2A7C3"/><circle cx="38" cy="-43" r="13" fill="#9C8FC9"/><circle cx="38" cy="-43" r="6" fill="#F2A7C3"/><ellipse cx="0" cy="-15" rx="48" ry="40" fill="#9C8FC9"/><ellipse cx="0" cy="23" rx="58" ry="36" fill="#BCB2E3"/><circle cx="-20" cy="-25" r="11" fill="#FFFFFF"/><circle cx="-18" cy="-23" r="5.5" fill="#2E2650"/><circle cx="20" cy="-25" r="11" fill="#FFFFFF"/><circle cx="18" cy="-23" r="5.5" fill="#2E2650"/><ellipse cx="-20" cy="11" rx="6" ry="8" fill="#5A4E8C"/><ellipse cx="20" cy="11" rx="6" ry="8" fill="#5A4E8C"/><path d="M-26 33 Q0 51 26 33" fill="#5A4E8C" stroke="#5A4E8C" stroke-width="3" stroke-linejoin="round"/><circle cx="-48" cy="25" r="7" fill="#F2A7C3" opacity="0.7"/><circle cx="48" cy="25" r="7" fill="#F2A7C3" opacity="0.7"/></svg>',
   '🐘': '<svg class="ava-svg" viewBox="-86 -78 172 172" aria-hidden="true"><ellipse cx="-50" cy="-8" rx="34" ry="40" fill="#A7B1BF"/><ellipse cx="-52" cy="-6" rx="20" ry="26" fill="#F2B8CB"/><ellipse cx="50" cy="-8" rx="34" ry="40" fill="#A7B1BF"/><ellipse cx="52" cy="-6" rx="20" ry="26" fill="#F2B8CB"/><ellipse cx="0" cy="-12" rx="40" ry="42" fill="#A7B1BF"/><path d="M0 10 Q-2 44 14 54" fill="none" stroke="#A7B1BF" stroke-width="20" stroke-linecap="round"/><path d="M-7 26 L7 26 M-6 38 L8 38" fill="none" stroke="#7D8796" stroke-width="2.5" stroke-linecap="round"/><circle cx="-15" cy="-20" r="9" fill="#FFFFFF"/><circle cx="-13" cy="-18" r="4.5" fill="#2A2F3A"/><circle cx="15" cy="-20" r="9" fill="#FFFFFF"/><circle cx="13" cy="-18" r="4.5" fill="#2A2F3A"/><circle cx="-28" cy="8" r="6" fill="#F2A7C3" opacity="0.6"/><circle cx="28" cy="8" r="6" fill="#F2A7C3" opacity="0.6"/></svg>',
@@ -825,7 +876,7 @@ var DB;
 try { var brut = localStorage.getItem(CLE); DB = brut ? JSON.parse(brut) : base(); }
 catch(e){ stockOK = false; DB = base(); }
 function aujourdhui(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-var TOUTES_ACT = [ {k:'tables', nom:'Tables'}, {k:'fractions', nom:'Fractions'}, {k:'lecture', nom:'Lecture à voix haute'}, {k:'flash', nom:'Lecture flash'}, {k:'anglais', nom:'Anglais'} ];
+var TOUTES_ACT = [ {k:'tables', nom:'Tables'}, {k:'fractions', nom:'Fractions'}, {k:'lecture', nom:'Lecture à voix haute'}, {k:'flash', nom:'Lecture flash'}, {k:'francais', nom:'Français'}, {k:'anglais', nom:'Anglais'} ];
 var ACT_DEFAUT = ['tables','fractions','lecture','flash'];
 var ACTIVITES = TOUTES_ACT.filter(function(a){ return ACT_DEFAUT.indexOf(a.k) >= 0; });
 function classeDe(d){ var p = DB.profils.filter(function(x){ return DB.donnees[x.id] === d; })[0]; return p ? p.classe : 'CE2'; }
@@ -851,7 +902,7 @@ function missionDe(d){
    identique sur tous les appareils, sans double comptage lors des synchronisations. */
 function joursHistorique(d){
   var acts = activitesDe(d); if (!acts.length) return [];
-  var SRC = { tables:['tables.seances'], fractions:['fractions.seances'], flash:['flash.seances'], lecture:['lecture.seances','lecture.guidees'], anglais:['anglais.seances'] }, parJour = {};
+  var SRC = { tables:['tables.seances'], fractions:['fractions.seances'], flash:['flash.seances'], lecture:['lecture.seances','lecture.guidees'], anglais:['anglais.seances'], francais:['francais.seances'] }, parJour = {};
   acts.forEach(function(a){ (SRC[a.k] || []).forEach(function(ch){ var q = ch.split('.');
     ((d[q[0]] || {})[q[1]] || []).forEach(function(s){ if (s.valideMission === true){ var j = jourDe(s.date); (parJour[j] = parJour[j] || {})[a.k] = true; } }); }); });
   return Object.keys(parJour).filter(function(j){ return acts.every(function(a){ return parJour[j][a.k]; }); });
@@ -872,7 +923,7 @@ function marquer(k){
   if (missionFaite()){ if (m.jours.indexOf(aujourdhui()) < 0) m.jours.push(aujourdhui()); m.aFeter = true; }
   sauver();
 }
-var SEUILS_DEF = { tables:70, fractions:60, flash:70, lecture:85, anglais:70 };
+var SEUILS_DEF = { tables:70, fractions:60, flash:70, lecture:85, anglais:70, francais:6 };
 function seuil(k){ var s = D().seuils || {}; return s[k] != null ? s[k] : SEUILS_DEF[k]; }
 var messageEtape = null;
 /* tente de valider une étape ; renvoie true si validée. Le message d'échec s'affiche au bilan. */
@@ -917,6 +968,14 @@ function completer(d, classe){
   if (!M.seances) M.seances = [];
   if (!d.anglais.seances) d.anglais.seances = [];
   if (!d.anglais.niveau) d.anglais.niveau = nivDef('anglais', classe);
+  /* v3.4.0 : module Français (une seule liste de séances pour tous ses jeux) */
+  if (!d.francais) d.francais = {};
+  var Fr = d.francais;
+  if (!Fr.niveaux) Fr.niveaux = {};
+  if (!(Fr.niveaux.sv >= 1)) Fr.niveaux.sv = nivDef('francais', classe);
+  if (Fr.niveaux.sv > 6) Fr.niveaux.sv = 6; /* 6 = SV_MAX */
+  if (!Fr.demo) Fr.demo = {};
+  if (!Fr.seances) Fr.seances = [];
 }
 DB.profils.forEach(function(p){ if (!DB.donnees[p.id]) DB.donnees[p.id] = vide(1,1); completer(DB.donnees[p.id], p.classe); });
 function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(DB)); } catch(e){ stockOK = false; $('alerte-stock').hidden = false; } planifierSynchro(); }
@@ -954,6 +1013,7 @@ function ouvrirAccueil(){
   $('a-sub-flash').textContent = 'Niveau ' + D().flash.niveau + ' : ' + FLASH[D().flash.niveau].nom + ', avec un adulte';
   $('a-sub-fractions').textContent = 'Niveau ' + D().fractions.niveau + ' : ' + FRAC_NIV[D().fractions.niveau].nom;
   $('a-sub-anglais').textContent = 'Niveau ' + D().anglais.niveau + ' : ' + ANGLAIS_NIV[D().anglais.niveau].nom;
+  $('a-sub-francais').textContent = 'Sujet et verbe : niveau ' + D().francais.niveaux.sv;
   var dispo = modulesClasse(p.classe);
   document.querySelectorAll('#s-accueil [data-module]').forEach(function(b){ b.hidden = dispo.indexOf(b.dataset.module) < 0; });
   var m = mission(), verrou = missionActive();
@@ -995,6 +1055,7 @@ document.querySelectorAll('[data-module]').forEach(function(b){
     else if (m==='lecture') ouvrirTextes(null);
     else if (m==='anglais') ouvrirAnglais();
     else if (m==='maternelle') ouvrirMaternelle();
+    else if (m==='francais') ouvrirFrancais();
     else if (m==='flash') flashLancer(null);
     else fractionsLancer();
   });
@@ -1093,6 +1154,8 @@ function ouvrirVueParents(){
     L.push('<li>Lecture guidée<small>' + (g ? dateCourte(g.date) + ' : ' + g.vitesse + ' mots/min, prochaine à ' + (d.lecture.vitesseGuidee || g.vitesse) : 'aucune séance') + '</small></li>');
     var fl2 = derniere(d.flash.seances);
     L.push('<li>Lecture flash : niveau ' + d.flash.niveau + '<small>' + (fl2 ? dateCourte(fl2.date) + ' : ' + fl2.items.filter(function(x){ return x.ok; }).length + ' / ' + fl2.items.length + ' mots, affichage ' + secondes(d.flash.ms) : 'aucune séance') + '</small></li>');
+    var frs = derniere(d.francais.seances);
+    if (dispo.indexOf('francais') >= 0) L.push('<li>Français · sujet et verbe : niveau ' + d.francais.niveaux.sv + '<small>' + (frs ? dateCourte(frs.date) + ' : ' + nbJustes(frs) + ' / ' + frs.items.length + ' phrases réussies du premier coup' : 'aucune séance') + '</small></li>');
     var E = d.lecture.enigmes || [];
     if (E.length) L.push('<li>Énigmes<small>' + E.filter(function(x){ return x.ok; }).length + ' résolue(s) sur ' + E.length + '</small></li>');
     L = L.filter(function(li){ return !/^<li>(Tables|Arbre|Fractions|Lecture chrono|Lecture guidée|Énigmes)/.test(li) || dispo.indexOf(/^<li>Tables/.test(li) ? 'tables' : /^<li>Arbre/.test(li) ? 'arbre' : /^<li>Fractions/.test(li) ? 'fractions' : 'lecture') >= 0; })
@@ -1724,7 +1787,7 @@ function ouvrirProgres(o){
   var y = ecranCourant === 's-progres' && garderScroll ? window.scrollY : 0; garderScroll = false;
   var hist = peutEffacer() ? (ongletProgres === 'lecture' ? histoire('lecture') + histoire('guidees') + histoire('enigmes') + histoire('flash') : histoire(ongletProgres)) : '';
   $('p-contenu').innerHTML = (ongletProgres === 'tables' ? progresTables() : ongletProgres === 'arbre' ? progresArbre()
-    : ongletProgres === 'lecture' ? progresLecture() : ongletProgres === 'anglais' ? progresAnglais() : ongletProgres === 'maternelle' ? progresMaternelle() : progresFractions()) + hist;
+    : ongletProgres === 'lecture' ? progresLecture() : ongletProgres === 'francais' ? progresFrancais() : ongletProgres === 'anglais' ? progresAnglais() : ongletProgres === 'maternelle' ? progresMaternelle() : progresFractions()) + hist;
   montrer('s-progres');
   if (y) window.scrollTo(0, y);
 }
@@ -1753,7 +1816,9 @@ var HIST = {
   anglais:  { titre:'Séances d\u2019anglais', liste:function(){ return D().anglais.seances; }, mission:'anglais',
               txt:function(s){ return 'Niveau ' + s.niveauDepart + (s.niveauFin !== s.niveauDepart ? ' → ' + s.niveauFin : '') + '<small>' + nbJustes(s) + ' / ' + s.items.length + ' justes</small>'; } },
   flash:    { titre:'Séances de lecture flash', liste:function(){ return D().flash.seances; }, mission:'flash',
-              txt:function(s){ return (s.rejeu ? 'Mots ratés refaits' : 'Niveau ' + s.niveauDepart + (s.niveauFin !== s.niveauDepart ? ' → ' + s.niveauFin : '')) + '<small>' + nbJustes(s) + ' / ' + s.items.length + ' mots lus</small>'; } }
+              txt:function(s){ return (s.rejeu ? 'Mots ratés refaits' : 'Niveau ' + s.niveauDepart + (s.niveauFin !== s.niveauDepart ? ' → ' + s.niveauFin : '')) + '<small>' + nbJustes(s) + ' / ' + s.items.length + ' mots lus</small>'; } },
+  francais: { titre:'Séances de français', liste:function(){ return D().francais.seances; }, mission:'francais',
+              txt:function(s){ return 'Sujet et verbe, niveau ' + s.niveauDepart + (s.niveauFin !== s.niveauDepart ? ' → ' + s.niveauFin : '') + '<small>' + nbJustes(s) + ' / ' + s.items.length + ' phrases réussies du premier coup' + (s.complet ? '' : ', série arrêtée') + '</small>'; } }
 };
 function histoire(k){
   var H = HIST[k], L = H.liste(); if (!L.length) return '';
@@ -1775,7 +1840,7 @@ $('p-contenu').addEventListener('click', function(e){
   var b = e.target.closest('[data-del]'); if (!b) return;
   confirmer(b, 'Supprimer ?', function(){ supprimerSeance(b.dataset.del); });
 });
-var CHEMIN_HIST = { maternelle:'maternelle.seances', anglais:'anglais.seances', tables:'tables.seances', arbre:'arbre.seances', fractions:'fractions.seances', lecture:'lecture.seances', guidees:'lecture.guidees', enigmes:'lecture.enigmes', flash:'flash.seances' };
+var CHEMIN_HIST = { maternelle:'maternelle.seances', anglais:'anglais.seances', tables:'tables.seances', arbre:'arbre.seances', fractions:'fractions.seances', lecture:'lecture.seances', guidees:'lecture.guidees', enigmes:'lecture.enigmes', flash:'flash.seances', francais:'francais.seances' };
 function enterrer(d, chemin, liste){ d.supprimes = d.supprimes || {}; (liste || []).forEach(function(s){ d.supprimes[fusIdSeance(chemin, s)] = Date.now(); }); }
 function supprimerSeance(ref){
   var parts = ref.split(':'), k = parts[0], i = +parts[1], H = HIST[k], L = H.liste(), s = L[i];
@@ -1924,6 +1989,10 @@ function ouvrirParents(){
   var dispoM = modulesClasse(prof().classe), choixM = D().missionActs || ACT_DEFAUT;
   $('pa-etapes').innerHTML = TOUTES_ACT.filter(function(a){ return dispoM.indexOf(a.k) >= 0; }).map(function(a){ return '<button data-k="' + a.k + '" aria-pressed="' + (choixM.indexOf(a.k) >= 0) + '">' + a.nom + '</button>'; }).join('');
   $('pa-niv-flash').innerHTML = Object.keys(FLASH).map(function(k){ return '<button data-v="'+k+'" aria-pressed="'+(+k===D().flash.niveau)+'">'+k+'</button>'; }).join('');
+  var avecFr = dispoM.indexOf('francais') >= 0;
+  $('pa-niv-fr-zone').hidden = !avecFr; $('pa-seuil-fr-zone').hidden = !avecFr;
+  $('pa-eff-modules').querySelector('[data-eff="francais"]').hidden = !avecFr;
+  $('pa-niv-francais').innerHTML = Object.keys(SV_NIV).map(function(k){ return '<button data-v="'+k+'" aria-pressed="'+(+k===D().francais.niveaux.sv)+'">'+k+'</button>'; }).join('');
   montrer('s-parents');
 }
 document.querySelectorAll('[data-seuil]').forEach(function(z){
@@ -1944,6 +2013,7 @@ $('pa-etapes').addEventListener('click', function(e){
 $('pa-niv-flash').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; D().flash.niveau = +b.dataset.v; D().flash.ms = 1200; sauver(); majSegments('pa-niv-flash', b.dataset.v); });
 $('pa-niv-arbre').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; D().arbre.niveau = +b.dataset.v; sauver(); majSegments('pa-niv-arbre', b.dataset.v); });
 $('pa-niv-fractions').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; D().fractions.niveau = +b.dataset.v; sauver(); majSegments('pa-niv-fractions', b.dataset.v); });
+$('pa-niv-francais').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; D().francais.niveaux.sv = +b.dataset.v; sauver(); majSegments('pa-niv-francais', b.dataset.v); });
 $('pa-mail').addEventListener('change', function(){ DB.email = $('pa-mail').value.trim(); sauver(); });
 function texteBilan(){
   var p = prof(), L = [], d = D();
@@ -2004,6 +2074,20 @@ function texteBilan(){
       L.push(MAT_PORTES[k].nom + ' : niveau ' + d.maternelle.niveaux[k] + ' (' + MAT_PORTES[k].niv[d.maternelle.niveaux[k]] + ')' + (lm ? ', dernière séance le ' + dateCourte(lm.date) + ' : ' + lm.items.filter(function(x){ return x.ok; }).length + '/' + lm.items.length + ' étoiles' : ''));
     });
   }
+  if (modulesClasse(p.classe).indexOf('francais') >= 0){
+    L.push(''); L.push('FRANÇAIS : SUJET ET VERBE');
+    L.push('Niveau actuel : ' + d.francais.niveaux.sv + ' (' + SV_NIV[d.francais.niveaux.sv].nom + ')');
+    var sfr = d.francais.seances;
+    if (!sfr.length) L.push('Aucune séance.');
+    else {
+      var s5 = sfr[sfr.length-1], fri = []; sfr.forEach(function(s){ fri = fri.concat(s.items); });
+      L.push('Dernière séance (' + dateCourte(s5.date) + ') : ' + nbJustes(s5) + '/' + s5.items.length + ' phrases réussies du premier coup.');
+      L.push('Du premier coup : verbe trouvé ' + pct(fri.filter(function(x){ return x.v1; }).length, fri.length) + ' % du temps, sujet trouvé ' + pct(fri.filter(function(x){ return x.s1; }).length, fri.length) + ' % du temps.');
+      var cfr = {}; fri.forEach(function(x){ (x.errs || []).forEach(function(e){ cfr[e] = (cfr[e]||0)+1; }); });
+      var kfr = Object.keys(cfr).sort(function(a,b){ return cfr[b]-cfr[a]; });
+      if (kfr.length) L.push('Types d\u2019erreurs : ' + kfr.map(function(k){ return (ERR_FR[k] || k) + ' (' + cfr[k] + ')'; }).join(', '));
+    }
+  }
   L.push('');
   L.push('ANGLAIS');
   L.push('Niveau actuel : ' + d.anglais.niveau + ' (' + ANGLAIS_NIV[d.anglais.niveau].nom + ')');
@@ -2043,6 +2127,10 @@ $('pa-csv').addEventListener('click', function(){
   d.maternelle.seances.forEach(function(s){ s.items.forEach(function(x){ L.push([new Date(s.date).toLocaleString('fr-FR'), s.porte, s.niveauDepart, x.type, '"'+x.cle+'"', x.ok?'oui':'non'].join(';')); }); });
   L.push(''); L.push('ANGLAIS'); L.push('date;niveau;exercice;theme;mot;juste;choisi');
   d.anglais.seances.forEach(function(s){ s.items.forEach(function(x){ L.push([new Date(s.date).toLocaleString('fr-FR'), x.niv, x.type, x.t, '"'+x.en+'"', x.ok?'oui':'non', x.choisi ? '"'+x.choisi+'"' : ''].join(';')); }); });
+  L.push(''); L.push('FRANCAIS'); L.push('date;jeu;niveau;phrase;reussie;verbe_premier_coup;sujet_premier_coup;erreurs;verbe_touche;sujet_touche');
+  (d.francais.seances || []).forEach(function(s){ s.items.forEach(function(x){ var ph = svParId(x.p);
+    L.push([new Date(s.date).toLocaleString('fr-FR'), 'sujet et verbe', x.niv, '"' + (ph ? svTexte(ph) : x.p).replace(/"/g, '""') + '"', x.ok?'oui':'non', x.v1?'oui':'non', x.s1?'oui':'non',
+      '"' + (x.errs || []).map(function(e){ return ERR_FR[e] || e; }).join(' / ') + '"', x.vc ? '"' + x.vc.replace(/"/g, '""') + '"' : '', x.sc ? '"' + x.sc.replace(/"/g, '""') + '"' : ''].join(';')); }); });
   L.push(''); L.push('LECTURE FLASH'); L.push('date;niveau;mot;affichage_ms;lu');
   d.flash.seances.forEach(function(s){ s.items.forEach(function(x){ L.push([new Date(s.date).toLocaleString('fr-FR'), s.niveauDepart, '"'+x.mot+'"', x.ms, x.ok?'oui':'non'].join(';')); }); });
   var blob = new Blob(['\ufeff' + L.join('\n')], { type:'text/csv;charset=utf-8' });
@@ -2051,7 +2139,7 @@ $('pa-csv').addEventListener('click', function(){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 });
-var NOMS_EFF = { maternelle:'des séances de maternelle', anglais:'des séances d\u2019anglais', lecture:'de lecture à voix haute', flash:'de lecture flash', tables:'des tables', arbre:'de l\u2019arbre à calculs', fractions:'des fractions' };
+var NOMS_EFF = { francais:'de français', maternelle:'des séances de maternelle', anglais:'des séances d\u2019anglais', lecture:'de lecture à voix haute', flash:'de lecture flash', tables:'des tables', arbre:'de l\u2019arbre à calculs', fractions:'des fractions' };
 $('pa-eff-modules').addEventListener('click', function(e){
   var b = e.target.closest('[data-eff]'); if (!b) return;
   var k = b.dataset.eff, d = D();
@@ -2089,7 +2177,7 @@ $('pa-import').addEventListener('change', function(){
       if (!d || !d.profils || !d.donnees) throw new Error('format');
       importEnAttente = d;
       var n = 0; Object.keys(d.donnees).forEach(function(k){ var x = d.donnees[k];
-        n += (x.tables ? x.tables.seances.length : 0) + (x.arbre ? x.arbre.seances.length : 0) + (x.fractions ? x.fractions.seances.length : 0) + (x.lecture ? x.lecture.seances.length : 0); });
+        n += (x.tables ? x.tables.seances.length : 0) + (x.arbre ? x.arbre.seances.length : 0) + (x.fractions ? x.fractions.seances.length : 0) + (x.lecture ? x.lecture.seances.length : 0) + (x.francais && x.francais.seances ? x.francais.seances.length : 0); });
       $('pa-import-msg').className = 'retour ok';
       $('pa-import-msg').textContent = 'Sauvegarde lue : ' + d.profils.map(function(p){ return p.nom; }).join(' et ') + ', ' + n + ' séance' + (n>1?'s':'') + (o.date ? ' (sauvegarde du ' + dateCourte(o.date) + ')' : '') + '. Les données actuelles de cet appareil seront remplacées.';
       $('pa-import-ok').hidden = false;
@@ -2118,7 +2206,9 @@ $('pa-effacer').addEventListener('click', function(){
     var p = prof(), ancien = D(), fn = ancien.flash.niveau;
     FUS_LISTES.forEach(function(ch){ var q = ch.split('.'); enterrer(ancien, ch, (ancien[q[0]] || {})[q[1]] || []); });
     DB.donnees[P] = vide(ancien.arbre.niveau, ancien.fractions.niveau); completer(DB.donnees[P], p.classe);
-    D().flash.niveau = fn; D().supprimes = ancien.supprimes; D().mission = ancien.mission; sauver(); ouvrirParents();
+    D().flash.niveau = fn; D().supprimes = ancien.supprimes; D().mission = ancien.mission;
+    if (ancien.francais){ D().francais.niveaux = ancien.francais.niveaux; D().francais.demo = ancien.francais.demo; }
+    sauver(); ouvrirParents();
     $('pa-eff-msg').textContent = 'Tout l\u2019historique de ' + p.nom + ' est effacé.';
   });
 });
@@ -2695,8 +2785,8 @@ function flashFin(){
 }
 
 /* ===== FUSION DES DONNÉES (code identique dans l'appli et sur le serveur) ===== */
-var FUS_VERSION = 3;
-var FUS_LISTES = ['tables.seances','arbre.seances','fractions.seances','lecture.seances','lecture.guidees','lecture.enigmes','flash.seances','anglais.seances','maternelle.seances'];
+var FUS_VERSION = 4;
+var FUS_LISTES = ['tables.seances','arbre.seances','fractions.seances','lecture.seances','lecture.guidees','lecture.enigmes','flash.seances','anglais.seances','maternelle.seances','francais.seances'];
 var FUS_EXCLUS = { seances:1, guidees:1, enigmes:1, mission:1, supprimes:1 };
 var FUS_CHAMPS_PROFIL = ['nom','classe','avatar','couleur','code'];
 function fusCopie(x){ return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
@@ -2801,7 +2891,7 @@ function appelServeur(url, corps){
     .then(function(r){ return r.json(); });
 }
 function recalculerMissions(){
-  var SOURCES = { tables:['tables.seances'], fractions:['fractions.seances'], flash:['flash.seances'], lecture:['lecture.seances','lecture.guidees'], anglais:['anglais.seances'] }, auj = aujourdhui();
+  var SOURCES = { tables:['tables.seances'], fractions:['fractions.seances'], flash:['flash.seances'], lecture:['lecture.seances','lecture.guidees'], anglais:['anglais.seances'], francais:['francais.seances'] }, auj = aujourdhui();
   DB.profils.forEach(function(p){
     var d = DB.donnees[p.id]; if (!d) return;
     var m = missionDe(d);
@@ -2825,7 +2915,7 @@ function synchroniser(){
   tamponner();
   return appelServeur(sync.url, { action:'sync', cle:sync.cle, etat:JSON.parse(JSON.stringify(DB)) }).then(function(j){
     if (!j || !j.ok) throw new Error(j && j.erreur || 'erreur');
-    sync.serveurAncien = !(j.version >= 3);
+    sync.serveurAncien = !(j.version >= FUS_VERSION);
     tamponner();
     DB = fusionner(DB, j.etat);
     normaliserDB();
@@ -2872,7 +2962,7 @@ function majCarteSync(msg, ok){
   var on = !!sync.cle;
   $('sy-off').hidden = on; $('sy-on').hidden = !on;
   if (on) $('sy-appairage').value = codeAppairage();
-  if (on && sync.serveurAncien && msg === undefined){ $('sy-msg').className = 'retour ko'; $('sy-msg').textContent = 'Le serveur Google n\u2019est pas à jour : installe la nouvelle version du script (Gérer les déploiements, Nouvelle version), sinon la maternelle, l\u2019anglais et les suppressions d\u2019enfants ne se synchroniseront pas.'; }
+  if (on && sync.serveurAncien && msg === undefined){ $('sy-msg').className = 'retour ko'; $('sy-msg').textContent = 'Le serveur Google n\u2019est pas à jour : installe la nouvelle version du script (Gérer les déploiements, Nouvelle version), sinon certaines séances (dont celles de français) ne se synchroniseront pas entre les appareils. Rien n\u2019est perdu sur cet appareil.'; }
   if (msg !== undefined){ $('sy-msg').className = 'retour ' + (ok ? 'ok' : 'ko'); $('sy-msg').textContent = msg; }
   majEtatSync();
 }
@@ -3495,7 +3585,7 @@ if (window.speechSynthesis){ var ancienVC = speechSynthesis.onvoiceschanged; spe
 function taireFr(){ try { speechSynthesis.cancel(); } catch(e){} }
 function parlerFr(t, id, affiche){
   if (id != null && id !== matRun) return Promise.reject('stop');
-  var st = $('mt-st'); if (st) st.textContent = affiche || t;
+  var st = $(ecranCourant === 's-francais' ? 'fr-st' : 'mt-st'); if (st) st.textContent = affiche || t;
   return new Promise(function(res){
     var fini = false, f = function(){ if (!fini){ fini = true; res(); } };
     if (!window.speechSynthesis){ setTimeout(f, 800 + t.length * 70); return; }
@@ -4029,6 +4119,648 @@ function progresMaternelle(){
   return h + carte('Comment lire ce suivi', '<p class="legende">Une étoile correspond à une bonne réponse du premier coup. Chaque question laisse un deuxième essai ; après deux erreurs, l\u2019appli montre la bonne réponse. Chaque jeu a son propre niveau : il monte après 4 réussites d\u2019affilée, et redescend après 2 échecs d\u2019affilée ou une série terminée avec 2 étoiles ou moins. La démo se lance toute seule aux niveaux 1 et 2 ; ensuite, elle reste disponible avec le bouton 👀. Un jeu se débloque quand un jeu de la même partie atteint son niveau.</p>');
 }
 
+/* ================= FRANÇAIS : banque de phrases ================= */
+/* Banque de phrases « Sujet et verbe ». Écriture :
+   [ ] sujet du verbe interrogé · ( ) dans le sujet : mots qui complètent le nom · { } verbe conjugué ({! } = verbe dont on cherche le sujet)
+   < > complément de phrase · ~mot pronom complément · _mot infinitif · | séparation des étiquettes (niveaux 1 à 3)
+   2e champ : le verbe à d'autres temps (av = avant, auj = aujourd'hui, dem = demain ; « + » sépare deux verbes)
+   3e champ : la question qui aide à trouver le sujet. Les identifiants (sv1-01…) ne doivent jamais changer. */
+var SV_SRC = {
+1:[
+ ["[Inès] | {dessine} | un hippopotame.", "av:dessinait dem:dessinera", "Qui est-ce qui dessine un hippopotame ?"],
+ ["[Malo] | {mange} | une pomme.", "av:mangeait dem:mangera", "Qui est-ce qui mange une pomme ?"],
+ ["[Elle] | {chante} | une chanson.", "av:chantait dem:chantera", "Qui est-ce qui chante une chanson ?"],
+ ["[Il] | {joue} | au ballon.", "av:jouait dem:jouera", "Qui est-ce qui joue au ballon ?"],
+ ["[Nora] | {lit} | un livre.", "av:lisait dem:lira", "Qui est-ce qui lit un livre ?"],
+ ["[Yanis] | {court} | <dans le jardin>.", "av:courait dem:courra", "Qui est-ce qui court dans le jardin ?"],
+ ["[Lou] | {nage} | <dans la piscine>.", "av:nageait dem:nagera", "Qui est-ce qui nage dans la piscine ?"],
+ ["[Caramel] | {dort} | <sous le lit>.", "av:dormait dem:dormira", "Qui est-ce qui dort sous le lit ?"],
+ ["[Elle] | {regarde} | les étoiles.", "av:regardait dem:regardera", "Qui est-ce qui regarde les étoiles ?"],
+ ["[Adam] | {range} | sa chambre.", "av:rangeait dem:rangera", "Qui est-ce qui range sa chambre ?"],
+ ["[Il] | {saute} | <dans les flaques>.", "av:sautait dem:sautera", "Qui est-ce qui saute dans les flaques ?"],
+ ["[Jade] | {écrit} | une lettre.", "av:écrivait dem:écrira", "Qui est-ce qui écrit une lettre ?"],
+ ["[Timéo] | {compte} | les billes.", "av:comptait dem:comptera", "Qui est-ce qui compte les billes ?"],
+ ["[Elle] | {cherche} | son cartable.", "av:cherchait dem:cherchera", "Qui est-ce qui cherche son cartable ?"],
+ ["[Rose] | {porte} | un bonnet rouge.", "av:portait dem:portera", "Qui est-ce qui porte un bonnet rouge ?"],
+ ["[Il] | {colle} | une image.", "av:collait dem:collera", "Qui est-ce qui colle une image ?"],
+ ["[Hugo] | {lance} | la balle.", "av:lançait dem:lancera", "Qui est-ce qui lance la balle ?"],
+ ["[Mila] | {arrose} | les fleurs.", "av:arrosait dem:arrosera", "Qui est-ce qui arrose les fleurs ?"],
+ ["[Elle] | {coupe} | le gâteau.", "av:coupait dem:coupera", "Qui est-ce qui coupe le gâteau ?"],
+ ["[Noé] | {fait} | un puzzle.", "av:faisait dem:fera", "Qui est-ce qui fait un puzzle ?"],
+ ["[Zoé] | {boit} | un verre de lait.", "av:buvait dem:boira", "Qui est-ce qui boit un verre de lait ?"],
+ ["[Il] | {tire} | la corde.", "av:tirait dem:tirera", "Qui est-ce qui tire la corde ?"],
+ ["[Lina] | {prend} | le bus.", "av:prenait dem:prendra", "Qui est-ce qui prend le bus ?"],
+ ["[Pistache] | {grimpe} | <dans l'arbre>.", "av:grimpait dem:grimpera", "Qui est-ce qui grimpe dans l'arbre ?"],
+ ["[Elle] | {additionne} | deux nombres.", "av:additionnait dem:additionnera", "Qui est-ce qui additionne deux nombres ?"],
+ ["[Sacha] | {trace} | un carré.", "av:traçait dem:tracera", "Qui est-ce qui trace un carré ?"],
+ ["[Il] | {mesure} | la table.", "av:mesurait dem:mesurera", "Qui est-ce qui mesure la table ?"],
+ ["[Léon] | {caresse} | le chien.", "av:caressait dem:caressera", "Qui est-ce qui caresse le chien ?"],
+ ["[Elle] | {ferme} | la porte.", "av:fermait dem:fermera", "Qui est-ce qui ferme la porte ?"],
+ ["[Basile] | {nourrit} | l'oie.", "av:nourrissait dem:nourrira", "Qui est-ce qui nourrit l'oie ?"]
+],
+2:[
+ ["[Le petit chat de Malo] | {dort} | <sur le canapé>.", "av:dormait dem:dormira", "Qui est-ce qui dort sur le canapé ?"],
+ ["[La maîtresse] | {écrit} | <au tableau>.", "av:écrivait dem:écrira", "Qui est-ce qui écrit au tableau ?"],
+ ["[Les hippopotames] | {nagent} | <dans le fleuve>.", "av:nageaient dem:nageront", "Qui est-ce qui nage dans le fleuve ?"],
+ ["[Mon grand frère] | {répare} | son vélo.", "av:réparait dem:réparera", "Qui est-ce qui répare son vélo ?"],
+ ["[La grosse oie blanche] | {traverse} | la cour.", "av:traversait dem:traversera", "Qui est-ce qui traverse la cour ?"],
+ ["[Les enfants] | {jouent} | à cache-cache.", "av:jouaient dem:joueront", "Qui est-ce qui joue à cache-cache ?"],
+ ["[Le boulanger] | {prépare} | les croissants.", "av:préparait dem:préparera", "Qui est-ce qui prépare les croissants ?"],
+ ["[Ma petite sœur] | {colorie} | un éléphant.", "av:coloriait dem:coloriera", "Qui est-ce qui colorie un éléphant ?"],
+ ["[Le vent] | {souffle} | très fort.", "av:soufflait dem:soufflera", "Qu'est-ce qui souffle très fort ?"],
+ ["[Les élèves de la classe] | {chantent} | une chanson.", "av:chantaient dem:chanteront", "Qui est-ce qui chante une chanson ?"],
+ ["[Le chien de Lina] | {aboie} | <devant la porte>.", "av:aboyait dem:aboiera", "Qui est-ce qui aboie devant la porte ?"],
+ ["[Ma grand-mère] | {tricote} | une écharpe.", "av:tricotait dem:tricotera", "Qui est-ce qui tricote une écharpe ?"],
+ ["[Un éléphant gris] | {boit} | <dans la rivière>.", "av:buvait dem:boira", "Qui est-ce qui boit dans la rivière ?"],
+ ["[Les canards] | {mangent} | du pain.", "av:mangeaient dem:mangeront", "Qui est-ce qui mange du pain ?"],
+ ["[Le directeur de l'école] | {sonne} | la cloche.", "av:sonnait dem:sonnera", "Qui est-ce qui sonne la cloche ?"],
+ ["[La voiture rouge] | {roule} | <sur la route>.", "av:roulait dem:roulera", "Qu'est-ce qui roule sur la route ?"],
+ ["[Mes parents] | {préparent} | le dîner.", "av:préparaient dem:prépareront", "Qui est-ce qui prépare le dîner ?"],
+ ["[Le maître] | {corrige} | les cahiers.", "av:corrigeait dem:corrigera", "Qui est-ce qui corrige les cahiers ?"],
+ ["[Trois oiseaux] | {chantent} | <sur la branche>.", "av:chantaient dem:chanteront", "Qui est-ce qui chante sur la branche ?"],
+ ["[Le gros camion] | {transporte} | des pommes.", "av:transportait dem:transportera", "Qu'est-ce qui transporte des pommes ?"],
+ ["[Les poules de la ferme] | {picorent} | des graines.", "av:picoraient dem:picoreront", "Qui est-ce qui picore des graines ?"],
+ ["[Mon cousin] | {construit} | une cabane.", "av:construisait dem:construira", "Qui est-ce qui construit une cabane ?"],
+ ["[La pluie] | {tombe} | <sur le toit>.", "av:tombait dem:tombera", "Qu'est-ce qui tombe sur le toit ?"],
+ ["[Les deux frères] | {partagent} | une pizza.", "av:partageaient dem:partageront", "Qui est-ce qui partage une pizza ?"],
+ ["[Le bébé hippopotame] | {suit} | sa maman.", "av:suivait dem:suivra", "Qui est-ce qui suit sa maman ?"],
+ ["[Ma meilleure amie] | {raconte} | une blague.", "av:racontait dem:racontera", "Qui est-ce qui raconte une blague ?"],
+ ["[Le facteur] | {apporte} | une lettre.", "av:apportait dem:apportera", "Qui est-ce qui apporte une lettre ?"],
+ ["[Les nuages gris] | {cachent} | le soleil.", "av:cachaient dem:cacheront", "Qu'est-ce qui cache le soleil ?"],
+ ["[Notre classe] | {visite} | un musée.", "av:visitait dem:visitera", "Qui est-ce qui visite un musée ?"],
+ ["[Le marchand] | {pèse} | trois kilos de pommes.", "av:pesait dem:pèsera", "Qui est-ce qui pèse trois kilos de pommes ?"]
+],
+3:[
+ ["<Ce matin,> | [les enfants] | {partiront} | <en forêt>.", "av:partaient auj:partent", "Qui est-ce qui partira en forêt ?"],
+ ["<Dans la savane,> | [les éléphants] | {cherchaient} | de l'eau.", "auj:cherchent dem:chercheront", "Qui est-ce qui cherchait de l'eau ?"],
+ ["<Après l'école,> | [nous] | {jouerons} | <au parc>.", "av:jouions auj:jouons", "Qui est-ce qui jouera au parc ?"],
+ ["<Pendant la récréation,> | [Malo] | {mangeait} | une pomme.", "auj:mange dem:mangera", "Qui est-ce qui mangeait une pomme ?"],
+ ["<Chaque soir,> | [vous] | {lisez} | une histoire.", "av:lisiez dem:lirez", "Qui est-ce qui lit une histoire ?"],
+ ["<Au zoo,> | [ils] | {regarderont} | les hippopotames.", "av:regardaient auj:regardent", "Qui est-ce qui regardera les hippopotames ?"],
+ ["<Dans la cour,> | [les filles] | {sautaient} | à la corde.", "auj:sautent dem:sauteront", "Qui est-ce qui sautait à la corde ?"],
+ ["<Le samedi,> | [nous] | {allons} | <à la piscine>.", "av:allions dem:irons", "Qui est-ce qui va à la piscine ?"],
+ ["<Sous la pluie,> | [le chat] | {courait} | <vers la maison>.", "auj:court dem:courra", "Qui est-ce qui courait vers la maison ?"],
+ ["<Au marché,> | [vous] | {achèterez} | des fraises.", "av:achetiez auj:achetez", "Qui est-ce qui achètera des fraises ?"],
+ ["<Ce soir,> | [Papa] | {préparera} | une soupe.", "av:préparait auj:prépare", "Qui est-ce qui préparera une soupe ?"],
+ ["<En classe,> | [les élèves] | {comptaient} | jusqu'à mille.", "auj:comptent dem:compteront", "Qui est-ce qui comptait jusqu'à mille ?"],
+ ["<Au bord de l'eau,> | [l'oie] | {surveillait} | ses petits.", "auj:surveille dem:surveillera", "Qui est-ce qui surveillait ses petits ?"],
+ ["<Dans le jardin,> | [nous] | {planterons} | des tomates.", "av:plantions auj:plantons", "Qui est-ce qui plantera des tomates ?"],
+ ["<Pendant les vacances,> | [mes cousins] | {visitaient} | un château.", "auj:visitent dem:visiteront", "Qui est-ce qui visitait un château ?"],
+ ["<À la bibliothèque,> | [ils] | {choisissent} | un livre.", "av:choisissaient dem:choisiront", "Qui est-ce qui choisit un livre ?"],
+ ["<Le dimanche,> | [vous] | {faites} | du vélo.", "av:faisiez dem:ferez", "Qui est-ce qui fait du vélo ?"],
+ ["<Dans la rivière,> | [les hippopotames] | {dormaient} | <toute la journée>.", "auj:dorment dem:dormiront", "Qui est-ce qui dormait toute la journée ?"],
+ ["<Au goûter,> | [nous] | {partagerons} | un gâteau.", "av:partagions auj:partageons", "Qui est-ce qui partagera un gâteau ?"],
+ ["<Devant l'école,> | [les parents] | {attendaient} | leurs enfants.", "auj:attendent dem:attendront", "Qui est-ce qui attendait les enfants ?"],
+ ["<Pour la fête,> | [vous] | {décorerez} | la classe.", "av:décoriez auj:décorez", "Qui est-ce qui décorera la classe ?"],
+ ["<Dans le ciel,> | [un avion] | {passait} | <au-dessus de la ville>.", "auj:passe dem:passera", "Qu'est-ce qui passait au-dessus de la ville ?"],
+ ["<À la cantine,> | [ils] | {mangeront} | des frites.", "av:mangeaient auj:mangent", "Qui est-ce qui mangera des frites ?"],
+ ["<Avec sa règle,> | [Jade] | {traçait} | un triangle.", "auj:trace dem:tracera", "Qui est-ce qui traçait un triangle ?"],
+ ["<Le mercredi,> | [nous] | {dansons} | <au gymnase>.", "av:dansions dem:danserons", "Qui est-ce qui danse au gymnase ?"],
+ ["<Au cirque,> | [le clown] | {jonglera} | <avec trois balles>.", "av:jonglait auj:jongle", "Qui est-ce qui jonglera avec trois balles ?"],
+ ["<Sur la plage,> | [vous] | {construisiez} | un château de sable.", "auj:construisez dem:construirez", "Qui est-ce qui construisait un château de sable ?"],
+ ["<Dans la forêt,> | [les écureuils] | {cacheront} | des noisettes.", "av:cachaient auj:cachent", "Qui est-ce qui cachera des noisettes ?"],
+ ["<Après le repas,> | [Mamie] | {racontait} | une histoire.", "auj:raconte dem:racontera", "Qui est-ce qui racontait une histoire ?"],
+ ["<Au tableau,> | [la maîtresse] | {écrira} | une division.", "av:écrivait auj:écrit", "Qui est-ce qui écrira une division ?"]
+],
+4:[
+ ["[Le chien (des voisins)] ne ~les {regarde} pas.", "av:regardait dem:regardera", "Qui est-ce qui ne les regarde pas ?"],
+ ["[Le chat (de ma tante)] {dort} <sur le radiateur>.", "av:dormait dem:dormira", "Qui est-ce qui dort sur le radiateur ?"],
+ ["[Les fleurs (du jardin de Mamie)] {poussent} vite.", "av:poussaient dem:pousseront", "Qu'est-ce qui pousse vite ?"],
+ ["[Lina] ne {mange} jamais de carottes.", "av:mangeait dem:mangera", "Qui est-ce qui ne mange jamais de carottes ?"],
+ ["[Le maître] ~nous {explique} la règle.", "av:expliquait dem:expliquera", "Qui est-ce qui nous explique la règle ?"],
+ ["[La maman (de Yanis)] ~lui {prépare} un goûter.", "av:préparait dem:préparera", "Qui est-ce qui lui prépare un goûter ?"],
+ ["[Les élèves (de la classe verte)] {présenteront} un spectacle.", "av:présentaient auj:présentent", "Qui est-ce qui présentera un spectacle ?"],
+ ["[L'hippopotame (du zoo)] n'{aime} pas la pluie.", "av:aimait dem:aimera", "Qui est-ce qui n'aime pas la pluie ?"],
+ ["[Les feuilles (des arbres)] {tombaient} <en automne>.", "auj:tombent dem:tomberont", "Qu'est-ce qui tombait en automne ?"],
+ ["[Mon oncle] ~la {répare} <avec soin>.", "av:réparait dem:réparera", "Qui est-ce qui la répare avec soin ?"],
+ ["[Le bateau (de pêche)] ne {rentrera} pas <avant la nuit>.", "av:rentrait auj:rentre", "Qu'est-ce qui ne rentrera pas avant la nuit ?"],
+ ["[Les amis (de mon frère)] ~nous {invitent} <à leur fête>.", "av:invitaient dem:inviteront", "Qui est-ce qui nous invite à la fête ?"],
+ ["[La petite oie (à l'écharpe rouge)] {marche} <derrière sa mère>.", "av:marchait dem:marchera", "Qui est-ce qui marche derrière sa mère ?"],
+ ["[Le professeur (de musique)] ~les {écoute} attentivement.", "av:écoutait dem:écoutera", "Qui est-ce qui les écoute attentivement ?"],
+ ["[Nous] ne {trouvons} pas la solution du problème.", "av:trouvions dem:trouverons", "Qui est-ce qui ne trouve pas la solution du problème ?"],
+ ["[Les jouets (de Timéo)] {traînaient} partout.", "auj:traînent dem:traîneront", "Qu'est-ce qui traînait partout ?"],
+ ["[Le gardien (du musée)] ~nous {montrait} une momie.", "auj:montre dem:montrera", "Qui est-ce qui nous montrait une momie ?"],
+ ["[Ils] ne ~le {voient} pas.", "av:voyaient dem:verront", "Qui est-ce qui ne le voit pas ?"],
+ ["[La sœur (de Nora)] {joue} du piano <tous les soirs>.", "av:jouait dem:jouera", "Qui est-ce qui joue du piano tous les soirs ?"],
+ ["[Le résultat (de cette addition)] {est} faux.", "av:était dem:sera", "Qu'est-ce qui est faux ?"],
+ ["[Les crayons (de couleur)] ne {restent} jamais <dans la trousse>.", "av:restaient dem:resteront", "Qu'est-ce qui ne reste jamais dans la trousse ?"],
+ ["[Mon voisin] ~me {prête} son vélo.", "av:prêtait dem:prêtera", "Qui est-ce qui me prête son vélo ?"],
+ ["[Les éléphants (de la savane)] {marchaient} <pendant des heures>.", "auj:marchent dem:marcheront", "Qui est-ce qui marchait pendant des heures ?"],
+ ["[Tu] ne {réponds} pas à la question.", "av:répondais dem:répondras", "Qui est-ce qui ne répond pas à la question ?"],
+ ["[Mon petit frère], <chaque matin>, {boit} un grand bol de lait.", "av:buvait dem:boira", "Qui est-ce qui boit un grand bol de lait ?"],
+ ["[Les fenêtres (de la classe)] {donnent} sur la cour.", "av:donnaient dem:donneront", "Qu'est-ce qui donne sur la cour ?"],
+ ["[Mes grands-parents] ~vous {attendront} <à la gare>.", "av:attendaient auj:attendent", "Qui est-ce qui vous attendra à la gare ?"],
+ ["[Le périmètre (de ce carré)] {mesure} vingt centimètres.", "av:mesurait dem:mesurera", "Qu'est-ce qui mesure vingt centimètres ?"],
+ ["[L'oiseau (de Rose)] ~nous {réveille} <chaque matin>.", "av:réveillait dem:réveillera", "Qui est-ce qui nous réveille chaque matin ?"],
+ ["[Vous] ne {rangez} jamais vos affaires.", "av:rangiez dem:rangerez", "Qui est-ce qui ne range jamais ses affaires ?"]
+],
+5:[
+ ["<Dans la mare> {nagent} [trois canards].", "av:nageaient dem:nageront", "Qui est-ce qui nage dans la mare ?"],
+ ["<Au fond du jardin> {pousse} [un grand chêne].", "av:poussait dem:poussera", "Qu'est-ce qui pousse au fond du jardin ?"],
+ ["<Dans le ciel> {brillaient} [mille étoiles].", "auj:brillent dem:brilleront", "Qu'est-ce qui brillait dans le ciel ?"],
+ ["<Sur la branche> {chante} [un merle].", "av:chantait dem:chantera", "Qui est-ce qui chante sur la branche ?"],
+ ["<Au bord du fleuve> {dorment} [les hippopotames].", "av:dormaient dem:dormiront", "Qui est-ce qui dort au bord du fleuve ?"],
+ ["<Dans la classe> {entre} [le directeur].", "av:entrait dem:entrera", "Qui est-ce qui entre dans la classe ?"],
+ ["<Derrière la porte> {attendait} [un petit chien].", "auj:attend dem:attendra", "Qui est-ce qui attendait derrière la porte ?"],
+ ["<Sous le pont> {passent} [des bateaux].", "av:passaient dem:passeront", "Qu'est-ce qui passe sous le pont ?"],
+ ["<Dans la vitrine> {brillent} [des bijoux (en or)].", "av:brillaient dem:brilleront", "Qu'est-ce qui brille dans la vitrine ?"],
+ ["<Au milieu du lac> {flotte} [une petite barque].", "av:flottait dem:flottera", "Qu'est-ce qui flotte au milieu du lac ?"],
+ ["[Les élèves] {ont rangé} la classe.", "auj:rangent dem:rangeront", "Qui est-ce qui a rangé la classe ?"],
+ ["[Malo] {a perdu} sa trousse.", "auj:perd dem:perdra", "Qui est-ce qui a perdu sa trousse ?"],
+ ["[La maîtresse] {a corrigé} nos dictées.", "auj:corrige dem:corrigera", "Qui est-ce qui a corrigé nos dictées ?"],
+ ["[Le petit hippopotame] {a mangé} toute l'herbe.", "auj:mange dem:mangera", "Qui est-ce qui a mangé toute l'herbe ?"],
+ ["[Nous] {avons fini} nos exercices.", "auj:finissons dem:finirons", "Qui est-ce qui a fini les exercices ?"],
+ ["<Pendant la nuit,> [la neige] {a recouvert} le village.", "auj:recouvre dem:recouvrira", "Qu'est-ce qui a recouvert le village ?"],
+ ["[Mes cousins] {ont construit} une cabane.", "auj:construisent dem:construiront", "Qui est-ce qui a construit une cabane ?"],
+ ["[Vous] {avez trouvé} le bon résultat.", "auj:trouvez dem:trouverez", "Qui est-ce qui a trouvé le bon résultat ?"],
+ ["[L'oie] {a traversé} la route.", "auj:traverse dem:traversera", "Qui est-ce qui a traversé la route ?"],
+ ["[Le chat (de Zoé)] {a attrapé} une souris.", "auj:attrape dem:attrapera", "Qui est-ce qui a attrapé une souris ?"],
+ ["[Yanis] {aime} _calculer.", "av:aimait dem:aimera", "Qui est-ce qui aime calculer ?"],
+ ["[Les enfants] {veulent} _jouer dehors.", "av:voulaient dem:voudront", "Qui est-ce qui veut jouer dehors ?"],
+ ["[Lou] {apprend} à _nager.", "av:apprenait dem:apprendra", "Qui est-ce qui apprend à nager ?"],
+ ["[Nous] {devons} _finir ce problème.", "av:devions dem:devrons", "Qui est-ce qui doit finir ce problème ?"],
+ ["[L'éléphant] {essaie} d'_attraper une banane.", "av:essayait dem:essaiera", "Qui est-ce qui essaie d'attraper une banane ?"],
+ ["[Ma petite sœur] {commence} à _lire.", "av:commençait dem:commencera", "Qui est-ce qui commence à lire ?"],
+ ["[Vous] {pouvez} _sortir <dans la cour>.", "av:pouviez dem:pourrez", "Qui est-ce qui peut sortir dans la cour ?"],
+ ["[Le maître] ~nous {demande} de _ranger nos cahiers.", "av:demandait dem:demandera", "Qui est-ce qui nous demande de ranger les cahiers ?"],
+ ["[Les oiseaux] {savent} _voler.", "av:savaient dem:sauront", "Qui est-ce qui sait voler ?"],
+ ["[Jade] {préfère} _dessiner au crayon.", "av:préférait dem:préférera", "Qui est-ce qui préfère dessiner au crayon ?"]
+],
+6:[
+ ["[Nora et Sacha] {ont gagné} la course.", "auj:gagnent dem:gagneront", "Qui est-ce qui a gagné la course ?"],
+ ["[Le chat et le chien] {dorment} <devant la cheminée>.", "av:dormaient dem:dormiront", "Qui est-ce qui dort devant la cheminée ?"],
+ ["[Mon frère et moi] {jouons} aux cartes.", "av:jouions dem:jouerons", "Qui est-ce qui joue aux cartes ?"],
+ ["[Lina, Hugo et Mila] {préparent} un exposé.", "av:préparaient dem:prépareront", "Qui est-ce qui prépare un exposé ?"],
+ ["[La girafe et l'éléphant] {boivent} <au même point d'eau>.", "av:buvaient dem:boiront", "Qui est-ce qui boit au même point d'eau ?"],
+ ["[Toi et ton frère] {rangerez} la chambre.", "av:rangiez auj:rangez", "Qui est-ce qui rangera la chambre ?"],
+ ["<Dans la classe,> [la maîtresse et les élèves] {décorent} le sapin.", "av:décoraient dem:décoreront", "Qui est-ce qui décore le sapin ?"],
+ ["[Les poules et les oies] {picoraient} <dans la cour de la ferme>.", "auj:picorent dem:picoreront", "Qui est-ce qui picorait dans la cour de la ferme ?"],
+ ["[Papa et Maman] ~nous {emmèneront} <à la mer>.", "av:emmenaient auj:emmènent", "Qui est-ce qui nous emmènera à la mer ?"],
+ ["[Le soleil et le vent] {ont séché} le linge.", "auj:sèchent dem:sécheront", "Qu'est-ce qui a séché le linge ?"],
+ ["[Le chat] {!saute} sur le mur et il {regarde} les oiseaux.", "av:sautait+regardait dem:sautera+regardera", "Qui est-ce qui saute sur le mur ?"],
+ ["Malo {ouvre} la porte et [son chien] {!sort} <dans le jardin>.", "av:ouvrait+sortait dem:ouvrira+sortira", "Qui est-ce qui sort dans le jardin ?"],
+ ["[Les élèves] {!lisent} pendant que la maîtresse {corrige} les cahiers.", "av:lisaient+corrigeait dem:liront+corrigera", "Qui est-ce qui lit ?"],
+ ["Quand il {pleut}, [nous] {!restons} <à la maison>.", "av:pleuvait+restions dem:pleuvra+resterons", "Qui est-ce qui reste à la maison ?"],
+ ["[L'hippopotame] {!ouvre} la bouche et l'oiseau {nettoie} ses dents.", "av:ouvrait+nettoyait dem:ouvrira+nettoiera", "Qui est-ce qui ouvre la bouche ?"],
+ ["Le maître {pose} une question et [Jade] {!lève} le doigt.", "av:posait+levait dem:posera+lèvera", "Qui est-ce qui lève le doigt ?"],
+ ["[Vous] {!mélangez} la farine et Léon {casse} les œufs.", "av:mélangiez+cassait dem:mélangerez+cassera", "Qui est-ce qui mélange la farine ?"],
+ ["La cloche {sonnait} et [les enfants] {!rentraient} <en classe>.", "auj:sonne+rentrent dem:sonnera+rentreront", "Qui est-ce qui rentrait en classe ?"],
+ ["[Zoé] {!compte} jusqu'à dix et ses amis {courent} <vers le bois>.", "av:comptait+couraient dem:comptera+courront", "Qui est-ce qui compte jusqu'à dix ?"],
+ ["Le train {arrivera} <à midi> et [mes grands-parents] {!descendront} <sur le quai>.", "av:arrivait+descendaient auj:arrive+descendent", "Qui est-ce qui descendra sur le quai ?"],
+ ["[Le garçon (qui {court})] {!tombe}.", "av:courait+tombait dem:courra+tombera", "Qui est-ce qui tombe ?"],
+ ["[Les enfants (qui {jouent} dans la cour)] {!crient} fort.", "av:jouaient+criaient dem:joueront+crieront", "Qui est-ce qui crie fort ?"],
+ ["[L'oie (qui {porte} une écharpe rouge)] {!cherche} ses amis.", "av:portait+cherchait dem:portera+cherchera", "Qui est-ce qui cherche ses amis ?"],
+ ["[Le livre (qui {est} sur la table)] {!appartient} à Mila.", "av:était+appartenait dem:sera+appartiendra", "Qu'est-ce qui appartient à Mila ?"],
+ ["[Les élèves (qui {ont fini})] {!peuvent} _lire.", "av:finissaient+pouvaient dem:finiront+pourront", "Qui est-ce qui peut lire ?"],
+ ["[Le chien (qui {aboie})] ne {!mord} pas.", "av:aboyait+mordait dem:aboiera+mordra", "Qui est-ce qui ne mord pas ?"],
+ ["[La dame (qui {vend} des glaces)] {!sourit} toujours.", "av:vendait+souriait dem:vendra+sourira", "Qui est-ce qui sourit toujours ?"],
+ ["[Les hippopotames (qui {vivent} en Afrique)] {!passent} la journée dans l'eau.", "av:vivaient+passaient dem:vivront+passeront", "Qui est-ce qui passe la journée dans l'eau ?"],
+ ["[Le nombre (qui {suit} 99)] {!a} trois chiffres.", "av:suivait+avait dem:suivra+aura", "Qu'est-ce qui a trois chiffres ?"],
+ ["[L'élève (qui {trouve} la réponse)] {!gagne} un point.", "av:trouvait+gagnait dem:trouvera+gagnera", "Qui est-ce qui gagne un point ?"]
+]};
+/* phrases des démos (hors banque, jamais enregistrées) */
+var SV_DEMO = {
+  g:["[Le petit chat] | {dort} | <sur le canapé>.", "av:dormait dem:dormira", "Qui est-ce qui dort sur le canapé ?"],
+  m:["<Ce soir,> [le chien (de Malo)] ne {mange} pas.", "av:mangeait dem:mangera", "Qui est-ce qui ne mange pas ?"]
+};
+var SV_LAB = { av:'Avant', auj:'Aujourd’hui', dem:'Demain' };
+function svAnalyser(src){
+  var toks = [], cur = null, e = { s:false, sp:false, v:-1, c:false, g:0 }, nbV = 0, cible = 0, marque = '';
+  for (var i = 0; i < src.length; i++){
+    var ch = src.charAt(i);
+    if (ch === ' '){ cur = null; continue; }
+    if (ch === '|'){ cur = null; e.g++; continue; }
+    if (ch === '['){ e.s = true; continue; } if (ch === ']'){ e.s = false; continue; }
+    if (ch === '('){ e.sp = true; continue; } if (ch === ')'){ e.sp = false; continue; }
+    if (ch === '<'){ e.c = true; continue; } if (ch === '>'){ e.c = false; continue; }
+    if (ch === '{'){ if (src.charAt(i + 1) === '!'){ cible = nbV; i++; } e.v = nbV++; continue; }
+    if (ch === '}'){ e.v = -1; continue; }
+    if ((ch === '~' || ch === '_') && !cur){ marque = ch; continue; }
+    if (/[.,;:!?]/.test(ch)){ if (cur) cur.p += ch; else if (toks.length) toks[toks.length - 1].p += ch; continue; }
+    if (!cur){ cur = { w:'', p:'', s:e.s, sp:e.s && e.sp, v:e.v, c:e.c, g:e.g, pro:marque === '~', inf:marque === '_', colle:false }; marque = ''; toks.push(cur); }
+    cur.w += ch;
+    if (ch === '\'' || ch === '’'){ cur.colle = true; cur = null; }
+  }
+  toks.forEach(function(t){ t.neg = !t.s && t.v < 0 && /^(ne|n'|pas|jamais|plus|rien)$/i.test(t.w); });
+  return { toks:toks, nbV:nbV, cible:cible };
+}
+function svAlts(a){ return a.split(' ').map(function(x){ var k = x.indexOf(':'); return { lab:x.slice(0, k), f:x.slice(k + 1).split('+') }; }); }
+var SV_PHRASES = [];
+Object.keys(SV_SRC).forEach(function(n){
+  SV_SRC[n].forEach(function(x, i){
+    var p = svAnalyser(x[0]); p.id = 'sv' + n + '-' + (i < 9 ? '0' : '') + (i + 1); p.niv = +n; p.alt = svAlts(x[1]); p.q = x[2];
+    SV_PHRASES.push(p);
+  });
+});
+function svPhraseDemo(m){ var x = SV_DEMO[m], p = svAnalyser(x[0]); p.id = 'demo-' + m; p.niv = m === 'g' ? 1 : 4; p.alt = svAlts(x[1]); p.q = x[2]; return p; }
+
+/* ================= FRANÇAIS : menu ================= */
+var FR_JEUX = { sv:{ nom:'Sujet et verbe', ico:'🔎' } };
+function ouvrirFrancais(){
+  var F = D().francais;
+  $('fr-jeux').innerHTML = Object.keys(FR_JEUX).map(function(k){ var J = FR_JEUX[k];
+    return '<button class="exo" data-jeu="' + k + '"><span class="ico">' + J.ico + '</span><b>' + J.nom + '</b><small>Niveau ' + F.niveaux[k] + '</small></button>'; }).join('');
+  var avert = $('fr-voix'); choisirVoixFr();
+  avert.hidden = !(!window.speechSynthesis || (speechSynthesis.getVoices().length && !voixFr));
+  avert.textContent = 'Aucune voix française trouvée : les phrases et les astuces ne pourront pas être lues à voix haute. Vérifie le son et les voix dans les réglages de l’appareil.';
+  montrer('s-fr-menu');
+}
+$('fr-jeux').addEventListener('click', function(e){ var b = e.target.closest('[data-jeu]'); if (!b) return; taireFr(); if (b.dataset.jeu === 'sv') svLancer(); });
+
+/* ================= FRANÇAIS : sujet et verbe ================= */
+var SV_MAX = 6;
+var SV_NIV = {
+  1:{ nom:'Phrases courtes : un prénom, il ou elle, puis le verbe', mots:false },
+  2:{ nom:'Le sujet est un groupe de mots', mots:false },
+  3:{ nom:'Complément en début de phrase ; nous, vous, ils ; passé et futur', mots:false },
+  4:{ nom:'Mot par mot : sujet éloigné du verbe, négation, petit mot devant le verbe', mots:true },
+  5:{ nom:'Mot par mot : sujet après le verbe, passé composé, infinitif', mots:true },
+  6:{ nom:'Mot par mot : deux sujets, deux verbes, sujet avec « qui »', mots:true }
+};
+var ERR_FR = {
+  complement:'Complément de phrase pris pour le sujet', incomplet:'Sujet incomplet', proche:'Seulement les mots les plus proches du verbe',
+  infinitif:'Infinitif pris pour le verbe conjugué', pronom:'Pronom complément pris pour le sujet', pc:'Passé composé : un seul des deux mots',
+  deuxv:'Un seul des deux verbes trouvé', negation:'« ne… pas » pris avec le verbe', verbe:'Autre mot pris pour le verbe',
+  sujet:'Autre mot pris pour le sujet', trop:'Mots en trop dans le sujet'
+};
+var RESUME_FR = {
+  complement:'confond souvent le complément de phrase (« Ce matin », « Dans la mare »…) avec le sujet',
+  incomplet:'oublie souvent une partie du groupe sujet',
+  proche:'prend souvent le nom le plus proche du verbe pour le sujet (« voisins » au lieu de « le chien des voisins »)',
+  infinitif:'prend souvent l’infinitif pour le verbe conjugué (« calculer » au lieu de « aime »)',
+  pronom:'prend souvent le petit mot placé devant le verbe (« les », « nous »…) pour le sujet',
+  pc:'ne touche souvent qu’un des deux mots du passé composé',
+  deuxv:'ne trouve souvent qu’un des deux verbes conjugués',
+  negation:'met souvent « ne… pas » avec le verbe',
+  verbe:'a encore du mal à repérer le verbe',
+  sujet:'a encore du mal à repérer le sujet',
+  trop:'ajoute souvent des mots en trop au sujet'
+};
+var CONSEIL_FR = {
+  infinitif:'Un verbe à l’infinitif ne change pas quand on change le temps : ce n’est pas le verbe conjugué.',
+  negation:'« ne » et « pas » entourent le verbe, mais ils n’en font pas partie.',
+  pc:'Au passé composé, le verbe s’écrit en deux mots : il faut toucher les deux.',
+  deuxv:'Cette phrase a deux verbes conjugués : il faut les trouver tous les deux.',
+  complement:'Ce groupe dit où, quand ou comment : ce n’est pas le sujet.',
+  pronom:'Le petit mot juste devant le verbe n’est pas toujours le sujet.',
+  proche:'Le sujet, c’est tout le groupe, pas seulement le nom le plus proche du verbe.',
+  incomplet:'Il manque des mots : le sujet, c’est tout le groupe.',
+  trop:'Il y a des mots en trop.'
+};
+var SV_PAR_ID = {}; SV_PHRASES.forEach(function(p){ SV_PAR_ID[p.id] = p; });
+function svParId(id){ return SV_PAR_ID[id] || null; }
+var jf = null;
+function svMots(p, f){ var r = []; p.toks.forEach(function(t, i){ if (f(t, i)) r.push(i); }); return r; }
+function svIdx(p){ return { V:svMots(p, function(t){ return t.v >= 0; }), S:svMots(p, function(t){ return t.s; }), C:svMots(p, function(t){ return t.v === p.cible; }) }; }
+function svJoindre(p, liste, f){
+  var h = '';
+  liste.forEach(function(i, k){ var t = p.toks[i]; h += f ? f(t, i) : t.w; if (k < liste.length - 1 && !(t.colle && liste[k + 1] === i + 1)) h += ' '; });
+  return h;
+}
+function svTout(p){ return p.toks.map(function(_, i){ return i; }); }
+function svTexte(p){ return svJoindre(p, svTout(p), function(t){ return t.w + t.p; }); }
+function svCibleTexte(p){ return svJoindre(p, svIdx(p).C); }
+function svSujetTexte(p){ return svJoindre(p, svIdx(p).S); }
+function svVerbesTextes(p){ var r = []; for (var k = 0; k < p.nbV; k++) r.push(svJoindre(p, svMots(p, function(t){ return t.v === k; }))); return r; }
+function svGroupes(p){ var g = [], der = null; p.toks.forEach(function(t, i){ if (t.g !== der){ g.push([]); der = t.g; } g[g.length - 1].push(i); }); return g; }
+function svGroupeDe(p, i){ var g = svGroupes(p); for (var k = 0; k < g.length; k++) if (g[k].indexOf(i) >= 0) return k; return -1; }
+/* la phrase à un autre temps (les verbes remplacés, surlignés si html) */
+function svAlt(p, a, html){
+  var out = [], fait = {};
+  p.toks.forEach(function(t){
+    if (t.v >= 0){
+      if (fait[t.v]){ out[out.length - 1].p += t.p; return; }
+      fait[t.v] = 1; out.push({ w:a.f[t.v], p:t.p, colle:t.colle, v:true });
+    } else out.push({ w:t.w, p:t.p, colle:t.colle });
+  });
+  var h = '';
+  out.forEach(function(o, k){ h += (html ? (o.v ? '<mark>' + esc(o.w) + '</mark>' : esc(o.w)) + esc(o.p) : o.w + o.p); if (k < out.length - 1 && !o.colle) h += ' '; });
+  return h;
+}
+/* la phrase corrigée : verbes en rouge, sujet souligné en bleu */
+function svPhraseHTML(p){
+  return svJoindre(p, svTout(p), function(t){ var c = (t.v >= 0 ? 'fv' : '') + (t.s ? ' fs' : '');
+    return c ? '<span class="' + c.trim() + '">' + esc(t.w) + '</span>' + esc(t.p) : esc(t.w + t.p); });
+}
+function svErrTexte(x){
+  var r = [];
+  if (!x.v1) r.push('Verbe : ' + (x.vc ? 'a touché « ' + esc(x.vc) + ' »' : 'erreur') + (x.ev && x.ev.length ? ' (' + x.ev.map(function(e){ return (ERR_FR[e] || e).toLowerCase(); }).join(', ') + ')' : ''));
+  if (!x.s1) r.push('Sujet : ' + (x.sc ? 'a touché « ' + esc(x.sc) + ' »' : 'erreur') + (x.es && x.es.length ? ' (' + x.es.map(function(e){ return (ERR_FR[e] || e).toLowerCase(); }).join(', ') + ')' : ''));
+  return r.join(' · ');
+}
+function svMemes(a, b){ return a.length === b.length && a.every(function(x){ return b.indexOf(x) >= 0; }); }
+/* diagnostic d'une réponse : liste des indices de mots touchés */
+function svDiagVerbe(p, sel){
+  var I = svIdx(p), errs = [], add = function(c){ if (errs.indexOf(c) < 0) errs.push(c); };
+  if (sel.length && svMemes(sel, I.V)) return { ok:true, errs:[] };
+  sel.forEach(function(i){ var t = p.toks[i]; if (t.v >= 0) return; if (t.inf) add('infinitif'); else if (t.neg) add('negation'); else add('verbe'); });
+  var complets = 0;
+  for (var k = 0; k < p.nbV; k++){
+    var Vk = svMots(p, function(t){ return t.v === k; }), pris = Vk.filter(function(i){ return sel.indexOf(i) >= 0; }).length;
+    if (pris === Vk.length) complets++; else if (pris > 0) add('pc');
+  }
+  if (p.nbV > 1 && complets === 1) add('deuxv');
+  if (!errs.length) add('verbe');
+  return { ok:false, errs:errs };
+}
+function svDiagSujet(p, sel){
+  var I = svIdx(p), errs = [], add = function(c){ if (errs.indexOf(c) < 0) errs.push(c); };
+  if (sel.length && svMemes(sel, I.S)) return { ok:true, errs:[] };
+  var dans = sel.filter(function(i){ return p.toks[i].s; }), hors = sel.filter(function(i){ return !p.toks[i].s; });
+  hors.forEach(function(i){ var t = p.toks[i]; if (t.c) add('complement'); else if (t.pro) add('pronom'); else add(dans.length ? 'trop' : 'sujet'); });
+  if (dans.length && dans.length < I.S.length) add(dans.every(function(i){ return p.toks[i].sp; }) ? 'proche' : 'incomplet');
+  if (!errs.length) add('sujet');
+  return { ok:false, errs:errs };
+}
+function svConseil(codes){ for (var k = 0; k < codes.length; k++) if (CONSEIL_FR[codes[k]]) return CONSEIL_FR[codes[k]]; return ''; }
+/* phrases de la série : les moins vues d'abord, jamais deux fois la même */
+function svChoisir(niv, n){
+  var vus = {};
+  D().francais.seances.forEach(function(s){ (s.items || []).forEach(function(x){ vus[x.p] = (vus[x.p] || 0) + 1; }); });
+  return melanger(SV_PHRASES.filter(function(p){ return p.niv === niv; }))
+    .sort(function(a, b){ return (vus[a.id] || 0) - (vus[b.id] || 0); }).slice(0, n);
+}
+function svLancer(){
+  var F = D().francais, niv = Math.max(1, Math.min(SV_MAX, F.niveaux.sv || 1));
+  jf = { niveau:niv, niveauDepart:niv, pos:0, total:8, items:[], file:svChoisir(niv, 8), date:new Date().toISOString(), verrou:true, mode:SV_NIV[niv].mots ? 'm' : 'g', q:null };
+  $('fr-titre').innerHTML = 'Sujet et verbe <span class="badge">niveau ' + niv + '</span>';
+  $('fr-st').textContent = ''; $('fr-astuce').hidden = true; $('fr-suivant').hidden = true; $('fr-phrase').innerHTML = ''; $('fr-consigne').textContent = '';
+  montrer('s-francais');
+  var j = jf;
+  if (!F.demo[j.mode]){ var id = ++matRun; setTimeout(function(){ if (jf === j) svDemo(id).then(function(){ if (jf === j && id === matRun) svQuestion(); }, function(){}); }, 50); }
+  else svQuestion();
+}
+function svQuestion(){
+  var j = jf; if (!j) return;
+  if (j.pos >= j.total){ j.complet = true; svFin(); return; }
+  ++matRun; taireFr();
+  j.q = { p:j.file[j.pos], etape:'verbe', eV:0, eS:0, sel:[], vOk:false, sOk:false, v1:null, s1:null, errs:[], vc:null, sc:null };
+  j.verrou = false;
+  svAfficher();
+}
+function svAfficher(){
+  var j = jf, q = j.q;
+  $('fr-prog').style.width = pct(j.pos, j.total) + '%';
+  $('fr-astuce').hidden = true; $('fr-suivant').hidden = q.etape !== 'fin' || !j.attente; $('fr-passer').hidden = true; $('fr-main').style.opacity = 0;
+  $('fr-st').textContent = '';
+  svRendre(q.p, q, j.mode === 'm');
+  svConsigne();
+}
+function svClasses(p, q, liste){
+  var c = '';
+  if (liste.some(function(i){ return q.sel.indexOf(i) >= 0; })) c += ' sel';
+  if (q.vOk && liste.some(function(i){ return p.toks[i].v >= 0; })) c += ' v';
+  if (q.sOk && liste.some(function(i){ return p.toks[i].s; })) c += ' s';
+  return c;
+}
+function svRendre(p, q, mots){
+  var h = '', n = p.toks.length;
+  if (mots){
+    var ouvert = false;
+    p.toks.forEach(function(t, i){
+      if (!ouvert && t.colle){ h += '<span class="fr-run">'; ouvert = true; }
+      h += '<button class="fr-m' + svClasses(p, q, [i]) + '" data-i="' + i + '">' + esc(t.w + t.p) + '</button>';
+      if (ouvert && !t.colle){ h += '</span>'; ouvert = false; }
+      if (!t.colle && i < n - 1) h += ' ';
+    });
+  } else {
+    h = svGroupes(p).map(function(g, k){ return '<button class="fr-m groupe' + svClasses(p, q, g) + '" data-g="' + k + '">' + esc(svJoindre(p, g, function(t){ return t.w + t.p; })) + '</button>'; }).join(' ');
+  }
+  $('fr-phrase').innerHTML = h + '<svg class="fr-fleche" id="fr-fleche" aria-hidden="true"></svg>';
+  $('fr-valider').hidden = !mots || q.etape === 'fin';
+  $('fr-valider').disabled = !q.sel.length;
+  if (jf) jf.vue = { p:p, q:q, mots:mots };
+  if (q.sOk) svFleche();
+}
+function svConsigne(){
+  var j = jf, q = j.q, p = q.p, mots = j.mode === 'm', c = '';
+  if (q.etape === 'verbe'){
+    if (p.nbV > 1) c = 'Cette phrase a deux verbes conjugués : touche-les tous les deux, puis valide.';
+    else c = mots ? 'Touche tous les mots du verbe conjugué, puis valide.' : j.niveau >= 3 ? 'Touche le verbe conjugué.' : 'Touche le verbe.';
+  } else if (q.etape === 'sujet') c = (mots ? 'Touche tous les mots du sujet du verbe « ' : 'Touche le sujet du verbe « ') + svCibleTexte(p) + ' »' + (mots ? ', puis valide.' : '.');
+  $('fr-consigne').textContent = c;
+}
+/* flèche qui relie le sujet à son verbe : elle part de la partie du sujet la plus proche du verbe */
+function svFleche(){
+  var v0 = jf && jf.vue, svg = $('fr-fleche'), zone = $('fr-phrase'); if (!v0 || !svg) return;
+  var p = v0.p, I = svIdx(p);
+  var el = function(i){ return v0.mots ? zone.querySelector('[data-i="' + i + '"]') : zone.querySelector('[data-g="' + svGroupeDe(p, i) + '"]'); };
+  var v = el(I.C[0]), z = zone.getBoundingClientRect();
+  if (!v || !z.width) return;
+  var rv = v.getBoundingClientRect(), lignes = [];
+  I.S.forEach(function(i){ var e = el(i); if (!e) return; var r = e.getBoundingClientRect(), l = lignes.filter(function(x){ return Math.abs(x.top - r.top) < 8; })[0];
+    if (!l) lignes.push(l = { top:r.top, gauche:r.left, droite:r.right, bas:r.bottom }); else { l.gauche = Math.min(l.gauche, r.left); l.droite = Math.max(l.droite, r.right); l.bas = Math.max(l.bas, r.bottom); } });
+  if (!lignes.length) return;
+  var L = lignes.filter(function(x){ return Math.abs(x.top - rv.top) < 8; })[0] || (I.S[0] < I.C[0] ? lignes[lignes.length - 1] : lignes[0]);
+  var sx = (L.gauche + L.droite) / 2 - z.left, sy = L.bas - z.top + 2;
+  var vx = (rv.left + rv.right) / 2 - z.left, vy = rv.bottom - z.top + 2, by = Math.max(sy, vy) + 16;
+  if (Math.abs(sx - vx) < 30) vx += 24;
+  var d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' C' + sx.toFixed(1) + ' ' + by.toFixed(1) + ' ' + vx.toFixed(1) + ' ' + by.toFixed(1) + ' ' + vx.toFixed(1) + ' ' + (vy + 4).toFixed(1);
+  svg.setAttribute('viewBox', '0 0 ' + z.width.toFixed(0) + ' ' + z.height.toFixed(0));
+  svg.innerHTML = '<defs><marker id="fr-pointe" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6C4FD8"/></marker></defs>' +
+    '<path d="' + d + '" fill="none" stroke="#F4F6FF" stroke-width="8" stroke-linecap="round" opacity=".85"/>' +
+    '<path class="trait" d="' + d + '" fill="none" stroke="#6C4FD8" stroke-width="3" stroke-linecap="round" marker-end="url(#fr-pointe)"/>';
+}
+window.addEventListener('resize', function(){ if (jf && jf.vue && jf.vue.q.sOk && ecranCourant === 's-francais') svFleche(); });
+$('fr-phrase').addEventListener('click', function(e){
+  var b = e.target.closest('[data-i],[data-g]'); if (!b || !jf || jf.verrou || !jf.q || jf.q.etape === 'fin') return;
+  var q = jf.q;
+  if (b.dataset.g != null){ svVerifier(svGroupes(q.p)[+b.dataset.g], b); return; }
+  var i = +b.dataset.i, k = q.sel.indexOf(i);
+  if (k >= 0) q.sel.splice(k, 1); else q.sel.push(i);
+  b.classList.toggle('sel', k < 0);
+  $('fr-valider').disabled = !q.sel.length;
+});
+$('fr-valider').addEventListener('click', function(){ if (!jf || jf.verrou || !jf.q || !jf.q.sel.length) return; svVerifier(jf.q.sel.slice(), null); });
+function svVerifier(sel, btn){
+  var j = jf, q = j.q, p = q.p, id = ++matRun, mots = j.mode === 'm';
+  taireFr();
+  sel = sel.slice().sort(function(a, b){ return a - b; });
+  var verbe = q.etape === 'verbe', r = verbe ? svDiagVerbe(p, sel) : svDiagSujet(p, sel);
+  if (verbe){ if (q.eV === 0) q.v1 = r.ok; } else if (q.eS === 0) q.s1 = r.ok;
+  q.sel = [];
+  if (r.ok){
+    $('fr-astuce').hidden = true;
+    if (verbe){
+      q.vOk = true; q.etape = 'sujet'; svRendre(p, q, mots); svConsigne();
+      $('fr-st').textContent = p.nbV > 1 ? 'Oui, ce sont les deux verbes !' : pick(['Oui, c’est le verbe !', 'Bien vu, c’est le verbe !', 'Exact, c’est le verbe !']);
+      return;
+    }
+    q.sOk = true; q.etape = 'fin'; svRendre(p, q, mots); svConsigne();
+    svPhraseFinie(true, id);
+    return;
+  }
+  r.errs.forEach(function(c){ if (q.errs.indexOf(c) < 0) q.errs.push(c); });
+  var choisi = svJoindre(p, sel);
+  if (verbe){ q.eV++; if (q.eV === 1){ q.vc = choisi; q.ev = r.errs; } }
+  else { q.eS++; if (q.eS === 1){ q.sc = choisi; q.es = r.errs; } }
+  var els = btn ? [btn] : sel.map(function(i){ return $('fr-phrase').querySelector('[data-i="' + i + '"]'); });
+  $('fr-phrase').querySelectorAll('.sel').forEach(function(x){ x.classList.remove('sel'); });
+  $('fr-valider').disabled = true;
+  els.forEach(function(x){ if (!x) return; x.classList.remove('ko', 'secoue'); void x.offsetWidth; x.classList.add('ko', 'secoue'); setTimeout(function(){ x.classList.remove('ko', 'secoue'); }, 700); });
+  if ((verbe ? q.eV : q.eS) < 2){ if (verbe) svAstuceVerbe(r.errs, id); else svAstuceSujet(r.errs, id); return; }
+  j.verrou = true;
+  svMontrer(verbe, id);
+}
+function svAstuceVerbe(codes, id){
+  var p = jf.q.p, cons = svConseil(codes);
+  $('fr-astuce').innerHTML = '<h2>Astuce : change le temps</h2>' + p.alt.map(function(a){ return '<p class="fr-alt"><b>' + SV_LAB[a.lab] + ' :</b> ' + svAlt(p, a, true) + '</p>'; }).join('') +
+    '<p class="legende">Le verbe conjugué, c’est ce qui change quand on change le temps.</p>' + (cons ? '<p class="legende">' + esc(cons) + '</p>' : '');
+  $('fr-astuce').hidden = false;
+  var dits = ['Pas tout à fait. Change le temps de la phrase.'];
+  p.alt.forEach(function(a){ dits.push(SV_LAB[a.lab] + '… ' + svAlt(p, a, false)); });
+  dits.push('Quel mot a changé ? Essaie encore !');
+  parlerSuite(dits, id, 'Change le temps : quel mot change ? Essaie encore !').catch(function(){});
+}
+function svAstuceSujet(codes, id){
+  var p = jf.q.p, cons = svConseil(codes);
+  $('fr-astuce').innerHTML = '<h2>Astuce : pose la question</h2><p class="fr-alt"><b>' + esc(p.q) + '</b></p><p class="legende">Ce qui répond à la question, c’est le sujet.</p>' + (cons ? '<p class="legende">' + esc(cons) + '</p>' : '');
+  $('fr-astuce').hidden = false;
+  parlerSuite(['Pas tout à fait. Pose-toi la question.', p.q, 'Essaie encore !'], id, 'Réponds à la question, puis essaie encore !').catch(function(){});
+}
+function svMontrer(verbe, id){
+  var j = jf, q = j.q, p = q.p, mots = j.mode === 'm';
+  $('fr-astuce').hidden = true;
+  if (verbe){
+    q.vOk = true; q.etape = 'sujet'; svRendre(p, q, mots); $('fr-consigne').textContent = '';
+    var vs = svVerbesTextes(p);
+    var txt = vs.length > 1 ? 'Les deux verbes conjugués, c’étaient « ' + vs[0] + ' » et « ' + vs[1] + ' ».' : 'Le verbe, c’était « ' + vs[0] + ' ».';
+    parlerFr(txt, id).then(function(){ return pausePr(500); }).then(function(){ if (jf !== j || id !== matRun) return; j.verrou = false; svConsigne(); $('fr-st').textContent = ''; }).catch(function(){});
+    return;
+  }
+  q.sOk = true; q.etape = 'fin'; svRendre(p, q, mots); svConsigne();
+  parlerFr('Le sujet du verbe « ' + svCibleTexte(p) + ' », c’était « ' + svSujetTexte(p) + ' ».', id).catch(function(){});
+  svPhraseFinie(false, id);
+}
+function svPhraseFinie(auto, id){
+  var j = jf, q = j.q, p = q.p;
+  var item = { p:p.id, niv:p.niv, ok:q.v1 === true && q.s1 === true, v1:q.v1 === true, s1:q.s1 === true, errs:q.errs.slice() };
+  if (q.vc != null){ item.vc = q.vc; item.ev = q.ev; }
+  if (q.sc != null){ item.sc = q.sc; item.es = q.es; }
+  j.items.push(item);
+  j.verrou = true;
+  var suite = function(){ if (jf !== j) return; j.attente = false; j.pos++; svQuestion(); };
+  if (auto){
+    var bravo = item.ok ? pick(['Bravo !', 'Super !', 'Bien joué !', 'Parfait !']) : 'Bien, tu as trouvé !';
+    parlerFr(bravo, id).then(function(){ return pausePr(900); }).then(function(){ if (id === matRun) suite(); }).catch(function(){});
+  } else {
+    j.attente = true; $('fr-suivant').hidden = false;
+    $('fr-suivant').onclick = function(){ ++matRun; taireFr(); suite(); };
+  }
+}
+$('fr-ecouter').addEventListener('click', function(){ if (!jf || jf.verrou || !jf.q) return; ++matRun; taireFr(); parlerFr(svTexte(jf.q.p), null, $('fr-st').textContent).catch(function(){}); });
+$('fr-montre').addEventListener('click', function(){
+  if (!jf || jf.verrou || jf.demo) return;
+  var j = jf, id = ++matRun; taireFr();
+  svDemo(id).then(function(){ if (jf === j && id === matRun){ j.verrou = false; svAfficher(); } }, function(){});
+});
+$('fr-passer').addEventListener('click', function(){
+  if (!jf || !jf.demo) return;
+  var j = jf; ++matRun; taireFr(); svDemoFin(j);
+  if (j.q){ j.verrou = false; svAfficher(); } else svQuestion();
+});
+$('fr-stop').addEventListener('click', function(){ ++matRun; taireFr(); svFin(); });
+function viserFr(el, dx){
+  var r = el.getBoundingClientRect(), z = $('s-francais').getBoundingClientRect(), m = $('fr-main');
+  m.style.opacity = 1; m.style.left = (r.left - z.left + r.width / 2 - 12 + (dx || 0)) + 'px'; m.style.top = (r.top - z.top + r.height / 2 - 4) + 'px';
+  return pausePr(650);
+}
+function taperFr(){ var m = $('fr-main'); m.style.transform = 'scale(.8)'; return pausePr(160).then(function(){ m.style.transform = ''; }); }
+function svDemoFin(j){
+  j.demo = false; $('fr-passer').hidden = true; $('fr-main').style.opacity = 0;
+  var F = D().francais; if (!F.demo[j.mode]){ F.demo[j.mode] = true; sauver(); }
+}
+async function svDemo(id){
+  var j = jf, mots = j.mode === 'm', p = svPhraseDemo(j.mode), I = svIdx(p);
+  var q = { p:p, etape:'verbe', sel:[], vOk:false, sOk:false };
+  var garde = function(){ if (jf !== j || id !== matRun) throw 'stop'; };
+  var el = function(i){ return mots ? $('fr-phrase').querySelector('[data-i="' + i + '"]') : $('fr-phrase').querySelector('[data-g="' + svGroupeDe(p, i) + '"]'); };
+  j.demo = true; j.verrou = true;
+  $('fr-astuce').hidden = true; $('fr-suivant').hidden = true; $('fr-passer').hidden = false; $('fr-st').textContent = '';
+  svRendre(p, q, mots); $('fr-valider').disabled = true;
+  $('fr-consigne').textContent = 'Regarde, je te montre.';
+  await parlerFr('Regarde, je te montre.', id);
+  await parlerFr('D’abord, je cherche le verbe. Pour le trouver, je change le temps de la phrase.', id);
+  $('fr-astuce').innerHTML = '<h2>Astuce : change le temps</h2>' + p.alt.map(function(a){ return '<p class="fr-alt"><b>' + SV_LAB[a.lab] + ' :</b> ' + svAlt(p, a, true) + '</p>'; }).join('');
+  $('fr-astuce').hidden = false;
+  for (var k = 0; k < p.alt.length; k++){ var a = p.alt[k]; await parlerFr(SV_LAB[a.lab] + '… ' + svAlt(p, a, false), id, SV_LAB[a.lab] + ' : ' + svAlt(p, a, false)); }
+  var vt = svCibleTexte(p), st = svSujetTexte(p);
+  await parlerFr('Le mot qui change, c’est « ' + vt + ' ». C’est le verbe !', id);
+  if (mots){
+    await parlerFr('Attention : « ne » et « pas » ne font pas partie du verbe.', id);
+    for (var a1 = 0; a1 < I.V.length; a1++){ await viserFr(el(I.V[a1])); garde(); await taperFr(); el(I.V[a1]).classList.add('sel'); }
+    await viserFr($('fr-valider')); garde(); await taperFr();
+  } else { await viserFr(el(I.V[0])); garde(); await taperFr(); }
+  garde();
+  q.vOk = true; q.etape = 'sujet'; svRendre(p, q, mots); $('fr-valider').disabled = true; $('fr-astuce').hidden = true;
+  $('fr-consigne').textContent = 'Regarde, je te montre.';
+  await parlerFr('Maintenant, je cherche le sujet. Je pose la question : ' + p.q, id, 'Je pose la question : ' + p.q);
+  await parlerFr('Réponse : « ' + st + ' ».', id);
+  if (mots){
+    await parlerFr('Je touche tous les mots du sujet, puis je valide.', id);
+    for (var a2 = 0; a2 < I.S.length; a2++){ await viserFr(el(I.S[a2])); garde(); await taperFr(); el(I.S[a2]).classList.add('sel'); }
+    await viserFr($('fr-valider')); garde(); await taperFr();
+  } else { await viserFr(el(I.S[0])); garde(); await taperFr(); }
+  garde();
+  q.sOk = true; q.etape = 'fin'; svRendre(p, q, mots); $('fr-valider').hidden = true;
+  $('fr-main').style.opacity = 0;
+  await parlerFr('« ' + cap(st) + ' », c’est le sujet du verbe « ' + vt + ' ». La flèche les relie.', id);
+  await parlerFr('À toi maintenant !', id);
+  garde();
+  svDemoFin(j);
+}
+function svFin(){
+  var j = jf; if (!j) return; jf = null; ++matRun; taireFr();
+  if (j.demo) svDemoFin(j);
+  $('fr-main').style.opacity = 0;
+  var F = D().francais, items = j.items, justes = items.filter(function(x){ return x.ok; }).length, val = false, sens = 0;
+  if (j.complet){
+    if (justes >= 7 && j.niveau < SV_MAX){ j.niveau++; sens = 1; }
+    else if (justes <= 4 && j.niveau > 1){ j.niveau--; sens = -1; }
+    var sf = seuil('francais');
+    val = tenterEtape('francais', justes >= sf, 'Étape « Français » pas encore validée : ' + justes + ' phrase' + (justes > 1 ? 's' : '') + ' réussie' + (justes > 1 ? 's' : '') + ' du premier coup, il en faut ' + sf + ' sur 8.');
+  }
+  if (items.length){
+    F.niveaux.sv = j.niveau;
+    F.seances.push({ date:j.date, jeu:'sv', niveauDepart:j.niveauDepart, niveauFin:j.niveau, complet:!!j.complet, items:items, valideMission:val });
+    sauver();
+  }
+  var mot = !items.length ? 'Aucune phrase faite cette fois.' : justes === items.length ? 'Sans faute, bravo !' : justes >= items.length * 0.75 ? 'Très bien !' : 'On continue, ça va venir.';
+  if (sens > 0) mot += ' Nouveau niveau atteint : ' + j.niveau + '.'; else if (sens < 0) mot += ' Tu reprends au niveau ' + j.niveau + ' la prochaine fois.';
+  var rates = items.filter(function(x){ return !x.ok; });
+  bilan({ titre:'Bilan : sujet et verbe', gros:justes, sur:'phrase' + (justes > 1 ? 's' : '') + ' réussie' + (justes > 1 ? 's' : '') + ' du premier coup sur ' + items.length, mot:mot, carteTitre:'Phrases à revoir',
+    liste:rates.map(function(x){ var p = svParId(x.p); return p ? '<li class="fr-txt">' + svPhraseHTML(p) + '<small>' + svErrTexte(x) + '</small></li>' : ''; }).join(''),
+    legende:rates.length ? 'Le verbe est en rouge, le sujet est souligné en bleu.' : '', erreurs:null, rejouer:svLancer, onglet:'francais',
+    autre:{ texte:'✏️ Menu Français', fn:ouvrirFrancais } });
+  if (sens > 0) setTimeout(function(){ feteNiveau('🎉 Niveau ' + j.niveau + ' !'); }, 300);
+}
+function progresFrancais(){
+  var F = D().francais, S = F.seances.filter(function(s){ return s.jeu === 'sv'; }), n = F.niveaux.sv, h = '';
+  h += carte('Sujet et verbe : niveau ' + n, '<p class="legende" style="font-size:1.05rem">' + SV_NIV[n].nom + '</p>',
+    'Le niveau change en fin de série de 8 phrases : il monte avec au moins 7 phrases réussies du premier coup, et redescend avec 4 ou moins. Une phrase est réussie du premier coup quand le verbe et le sujet sont trouvés sans erreur.');
+  if (!S.length) return h + carte('Pas encore de séance', '<p class="legende">Fais une première série pour voir tes progrès ici.</p>');
+  var items = []; S.forEach(function(s){ items = items.concat(s.items); });
+  var vals = S.slice(-20).map(function(s){ return pct(s.items.filter(function(x){ return x.ok; }).length, s.items.length); });
+  if (vals.length >= 2) h += carte('Séance après séance', courbe(vals, 100, function(v){ return v + '%'; }), 'Pourcentage de phrases réussies du premier coup.');
+  var pv = pct(items.filter(function(x){ return x.v1; }).length, items.length), ps = pct(items.filter(function(x){ return x.s1; }).length, items.length);
+  h += carte('Du premier coup', jauge('Trouver le verbe', pv, pv + '% · ' + items.length) + jauge('Trouver le sujet', ps, ps + '% · ' + items.length));
+  var parNiv = {}; items.forEach(function(x){ var o = parNiv[x.niv] || (parNiv[x.niv] = { n:0, ok:0 }); o.n++; if (x.ok) o.ok++; });
+  h += carte('Réussite par niveau', Object.keys(parNiv).sort().map(function(k){ var o = parNiv[k], p = pct(o.ok, o.n); return jauge('Niveau ' + k, p, p + '% · ' + o.n); }).join(''));
+  var err = compterErreurs(items, ERR_FR);
+  if (err){
+    var c = {}; items.forEach(function(x){ (x.errs || []).forEach(function(e){ c[e] = (c[e] || 0) + 1; }); });
+    var top = Object.keys(c).filter(function(k){ return c[k] >= 2 && RESUME_FR[k]; }).sort(function(a, b){ return c[b] - c[a]; }).slice(0, 2);
+    h += carte('D’où viennent les erreurs', err, top.length ? 'En résumé, ' + prof().nom + ' ' + top.map(function(k){ return RESUME_FR[k]; }).join(' et ') + '.' : '');
+    var dern = items.filter(function(x){ return !x.ok; }).slice(-8).reverse();
+    h += carte('Dernières erreurs', '<ul>' + dern.map(function(x){ var p = svParId(x.p); return p ? '<li class="fr-txt">' + svPhraseHTML(p) + '<small>' + svErrTexte(x) + '</small></li>' : ''; }).join('') + '</ul>',
+      'Le verbe est en rouge, le sujet est souligné en bleu.');
+  }
+  h += carte('Dernières séances', '<ul>' + S.slice(-6).reverse().map(function(s){
+    return '<li>' + dateCourte(s.date) + ' : niveau ' + s.niveauDepart + (s.niveauFin !== s.niveauDepart ? ' → ' + s.niveauFin : '') + (s.complet ? '' : ' (série arrêtée)') +
+      '<small>' + nbJustes(s) + ' / ' + s.items.length + ' phrases réussies du premier coup</small></li>'; }).join('') + '</ul>');
+  return h;
+}
+
 /* ================= démarrage ================= */
 dessinerProfils();
 $('pr-version').textContent = 'Version ' + APP_VERSION;
@@ -4040,7 +4772,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
-window.__test = { fete:feteNiveau, matJeu:function(){ return jm; }, fusionner:fusionner, get DB(){ return DB; }, sync:function(){ return sync; }, diagnostiquer:diagnostiquer, ARBRE_NIV:ARBRE_NIV, nbRetenues:nbRetenues, somme:somme, colonnes:colonnes };
+window.__test = { SV_PHRASES:SV_PHRASES, svDiagVerbe:svDiagVerbe, svDiagSujet:svDiagSujet, svJeu:function(){ return jf; }, svTexte:svTexte, texteBilan:texteBilan, fete:feteNiveau, matJeu:function(){ return jm; }, fusionner:fusionner, get DB(){ return DB; }, sync:function(){ return sync; }, diagnostiquer:diagnostiquer, ARBRE_NIV:ARBRE_NIV, nbRetenues:nbRetenues, somme:somme, colonnes:colonnes };
 })();
 </script>
 </body>
